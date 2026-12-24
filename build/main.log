@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.20)  24 DEC 2026 20:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.20)  24 DEC 2026 20:53
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -543,10 +543,24 @@ No file chapters/05_ros_moveit.tex.
 \openout2 = `chapters/06_results_conclusion.aux'.
 
 No file chapters/06_results_conclusion.tex.
-No file main.bbl.
+(./main.bbl
+
+Package natbib Warning: Empty `thebibliography' environment on input line 24.
+
+) [10
+
+
+
+
+
+
+
+
+
+]
 \openout2 = `appendices/a_matlab_scripts.aux'.
 
-(./appendices/a_matlab_scripts.tex)
+ (./appendices/a_matlab_scripts.tex)
 \openout2 = `appendices/b_arduino_firmware.aux'.
 
  (./appendices/b_arduino_firmware.tex) (build/main.aux (build/chapters/01_intro.aux) (build/chapters/02_kinematics.aux) (build/chapters/03_workspace_rvc.aux) (build/chapters/04_simulink_actuation.aux) (build/chapters/05_ros_moveit.aux) (build/chapters/06_results_conclusion.aux) (build/appendices/a_matlab_scripts.aux) (build/appendices/b_arduino_firmware.aux))
@@ -558,18 +572,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: E0649B1FA0936B57A5346F8AEA16B2F1;5170.
  ) 
 Here is how much of TeX's memory you used:
- 14679 strings out of 466968
- 229950 string characters out of 5407724
+ 14692 strings out of 466968
+ 230196 string characters out of 5407724
  664255 words of memory out of 5000000
- 43838 multiletter control sequences out of 15000+600000
+ 43846 multiletter control sequences out of 15000+600000
  647837 words of font info for 86 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  69i,8n,79p,805b,557s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx2074.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1440.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1728.pfb>
-Output written on build/main.pdf (13 pages, 395252 bytes).
+Output written on build/main.pdf (14 pages, 395723 bytes).
 PDF statistics:
- 336 PDF objects out of 1000 (max. 8388607)
- 269 compressed objects within 3 object streams
- 52 named destinations out of 1000 (max. 500000)
+ 341 PDF objects out of 1000 (max. 8388607)
+ 273 compressed objects within 3 object streams
+ 54 named destinations out of 1000 (max. 500000)
  169 words of extra memory for PDF output out of 10000 (max. 10000000)
 

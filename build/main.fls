@@ -273,6 +273,9 @@ INPUT chapters/04_simulink_actuation.tex
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ectt1095.tfm
 OUTPUT build/chapters/05_ros_moveit.aux
 OUTPUT build/chapters/06_results_conclusion.aux
+INPUT ./main.bbl
+INPUT ./main.bbl
+INPUT main.bbl
 INPUT ./appendices/a_matlab_scripts.tex
 INPUT ./appendices/a_matlab_scripts.tex
 OUTPUT build/appendices/a_matlab_scripts.aux
