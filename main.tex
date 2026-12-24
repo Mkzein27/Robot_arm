@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Encoding, Layout & Typography ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+
+% --- Math, Tables, Figures & Captions ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+
+% --- Code Listings ---
+\usepackage{xcolor}
+\usepackage{listings}
+
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{codeframe}{RGB}{210,215,220}
+\definecolor{codekw}{RGB}{0,85,170}
+\definecolor{codecmt}{RGB}{90,110,100}
+\definecolor{codestr}{RGB}{160,45,45}
+
+\lstdefinestyle{matlabstyle}{
+    language=Matlab,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecmt}\itshape,
+    stringstyle=\color{codestr},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    breaklines=true,
+    tabsize=4,
+    showstringspaces=false
+}
+
+\lstdefinestyle{arduinostyle}{
+    language=C++,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecmt}\itshape,
+    stringstyle=\color{codestr},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    breaklines=true,
+    tabsize=2,
+    showstringspaces=false
+}
+
+% --- Bibliography & Hyperlinks ---
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% --- Metadata ---
+\title{%
+    \textbf{Design, Kinematic Modeling, Simulation, and Real-Time Actuation of a 5-DOF Robotic Arm for Autonomous Writing}\\[0.4em]
+    \large Trajectory Execution of ``MAIN'' via Simulink, Peter Corke, and ROS/MoveIt
+}
+\author{Your Name / Team Members}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+
+% --- Main Chapters ---
+\include{chapters/01_intro}
+\include{chapters/02_kinematics}
+\include{chapters/03_workspace_rvc}
+\include{chapters/04_simulink_actuation}
+\include{chapters/05_ros_moveit}
+\include{chapters/06_results_conclusion}
+
+% --- Bibliography ---
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% --- Appendices ---
+\appendix
+\include{appendices/a_matlab_scripts}
+\include{appendices/b_arduino_firmware}
+
+\end{document}

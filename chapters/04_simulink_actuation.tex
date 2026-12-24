@@ -1,0 +1,46 @@
+\chapter{Simulink Simulation and Hardware Actuation}
+\label{chap:simulink}
+
+\section{Overview of the Simulink Model}
+Trajectory generation, inverse kinematics, forward-transform verification, Jacobian monitoring, and servo packet logging are integrated in \texttt{FINAL\_ASSM\_backup1}[cite: 1]. The model consumes the \textbf{``MAIN''} waypoints, solves joint configurations for the \texttt{strut11} \texttt{rigidBodyTree}, drives the Simscape Multibody assembly, and logs conditioned servo angles to the MATLAB workspace[cite: 1, 5, 7].
+
+\begin{figure}[htbp]
+    \centering
+    %%\includegraphics[width=\textwidth]{simulink_top_level.png}
+    \caption{Top-level Simulink model (\texttt{FINAL\_ASSM\_backup1}) showing trajectory generation, IK, verification displays, and servo logging[cite: 1].}
+    \label{fig:simulink_top}
+\end{figure}
+
+\section{Trajectory Generation and Coordinate Conversion}
+The \textbf{Polynomial Trajectory} block is driven by the simulation \texttt{Clock} and uses \textbf{Quintic Polynomial} interpolation with internal \texttt{wp} ($3\times 28$), \texttt{tpts} ($1\times 28$), \texttt{wpVel} ($3\times 28$), and \texttt{wpAcc} ($3\times 28$) parameters[cite: 1, 2]. Because the waypoint coordinates are expressed in centimeters while the rigid-body solver expects meters, a \textbf{Gain} block applies element-wise scaling by $0.01$, and \textbf{Coordinate Transformation Conversion1} builds the $4\times 4$ homogeneous target matrix (\texttt{TForm}) from the translation vector (\texttt{TrVec})[cite: 1, 3, 4].
+
+\section{Inverse Kinematics, Forward Kinematics, and Jacobian}
+The \textbf{Inverse Kinematics} block targets \texttt{Body6} on \texttt{strut11} using \texttt{Pose} ($4\times 4$), \texttt{Weights} ($1\times 6$), and \texttt{InitialGuess} ($1\times 5$), outputting \texttt{Config} (logged to \texttt{out.qlog})[cite: 1, 5]. Three parallel branches inspect and condition that configuration[cite: 1]:
+\begin{itemize}
+    \item \textbf{Jacobian Monitoring:} \textbf{Get Jacobian} computes the geometric Jacobian for \texttt{Body6} on \texttt{strut11} and routes it to \texttt{Display3}[cite: 1, 6].
+    \item \textbf{Forward-Transform Verification:} After the multibody subsystem, \textbf{Get Transform} (\texttt{Source: Body6}, \texttt{Target: Base} on \texttt{strut11}) outputs the realized $4\times 4$ transform to \texttt{Display}, converts it back to a translation vector, and scales by \textbf{Gain1} ($100$) into \texttt{Display2} for centimeter-scale comparison[cite: 1, 8, 10].
+    \item \textbf{Actuation Conditioning:} Converts joint angles into bounded \texttt{uint8} servo commands logged as \texttt{out.servoLog}[cite: 1].
+\end{itemize}
+
+\section{Simscape Multibody Subsystem}
+\label{sec:simscape}
+Inside the CAD subsystem, the \texttt{World} frame, \texttt{Transform}, and Solver Configuration ($f(x)=0$) anchor the manipulator and four solid letter markers (\textbf{M}, \textbf{A}, \textbf{I}, \textbf{N})[cite: 7]. Five revolute joints (\texttt{Revolute4}, \texttt{Revolute1}, \texttt{Revolute}, \texttt{Revolute2}, \texttt{Revolute3}) articulate \texttt{Arm\_base\_1\_RIGID}, \texttt{Arm\_Waist\_1\_RIGID}, \texttt{Link\_1\_1\_RIGID}, \texttt{Link\_2\_1\_RIGID}, \texttt{Link\_3\_1\_RIGID}, and \texttt{Pencil\_holder\_2\_1\_RIGID} between \texttt{input4} and \texttt{output4}[cite: 7].
+
+\begin{figure}[htbp]
+    \centering
+    %%\includegraphics[width=\textwidth]{simscape_subsystem.png}
+    \caption{Simscape Multibody subsystem showing the 5-DOF revolute chain and reference \textbf{MAIN} solids[cite: 7].}
+    \label{fig:simscape_sub}
+\end{figure}
+
+\section{Signal Conditioning for Servo Actuation}
+\label{sec:conditioning}
+Along the lower actuation branch, the joint vector is reshaped (\texttt{U(:)}), scaled by gain to degrees, summed with a $1\times 5$ offset, passed through rate-limiting and saturation blocks (monitored on \texttt{Scope}), cast to \texttt{uint8}, held via Zero-Order Hold, and written to \texttt{out.servoLog}[cite: 1].
+
+\section{Real-Time Hardware Actuation via MATLAB and Arduino}
+The \texttt{run\_draw.m} script manages offline-to-online execution:
+\begin{enumerate}
+    \item \textbf{Caching and Resampling:} On the first run (or after deleting \texttt{servoPath.mat}), it invokes \texttt{launch} if needed, simulates \texttt{FINAL\_ASSM\_backup1} up to \texttt{Tend = tpts(end)}, strips any leading $255$ header column from \texttt{out.servoLog}, linearly interpolates onto \texttt{tu = (0:dt:t(end))'} with $\Delta t = 0.02\,\text{s}$, rounds/clamps to $[0,180]$, and saves \texttt{Du} and \texttt{tu}.
+    \item \textbf{Calibration and Rate Check:} Applies \texttt{offset}, clamps out-of-range values, and computes peak joint speed $\max(|\Delta \mathbf{D}_u|/\Delta t)$, warning if any axis exceeds $150^\circ/\text{s}$.
+    \item \textbf{Serial Streaming:} Opens \texttt{COM3} at $115{,}200\,\text{bps}$ (pausing $2\,\text{s}$ for Arduino reset), settles from \texttt{startPose = [90 80 60 90 90]} to \texttt{Du(1,:)}, streams \texttt{uint8([255 Du(k,:)])} aligned to \texttt{tu(k)}, and holds the final pose for 25 packets.
+\end{enumerate}
