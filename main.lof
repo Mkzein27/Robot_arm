@@ -1,0 +1,7 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Reachable workspace point cloud and writing plane slice generated with Peter Corke RVC.}}{5}{figure.caption.5}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Top-level Simulink model (\texttt {FINAL\_ASSM\_backup1}) showing trajectory generation, IK, verification displays, and servo logging[cite: 1].}}{7}{figure.caption.6}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Simscape Multibody subsystem showing the 5-DOF revolute chain and reference \textbf {MAIN} solids[cite: 7].}}{8}{figure.caption.7}%
