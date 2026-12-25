@@ -4,7 +4,7 @@
 This report documents the modeling, simulation, workspace verification, and hardware actuation of a 5-degree-of-freedom (5-DOF) serial robotic arm tasked with autonomously writing the word \textbf{``MAIN''} (first letters of team members names). The primary engineering objective is to bridge offline CAD-driven trajectory generation with deterministic physical servo execution while maintaining smooth joint motion and verifiable end-effector reachability.
 
 \section{System Architecture}
-The project spans four interconnected layers:
+The project spans four interconnected layers: hi
 \begin{enumerate}
     \item \textbf{Mechanical CAD and Multibody Model:} A 5-DOF revolute manipulator (\texttt{strut11}) comprising \texttt{Arm\_base\_1\_RIGID}, \texttt{Arm\_Waist\_1\_RIGID}, \texttt{Link\_1\_1\_RIGID}, \texttt{Link\_2\_1\_RIGID}, \texttt{Link\_3\_1\_RIGID}, and \texttt{Pencil\_holder\_2\_1\_RIGID}, evaluated alongside solid letter references for \textbf{M}, \textbf{A}, \textbf{I}, and \textbf{N}[cite: 7].
     \item \textbf{Kinematic and Workspace Analysis:} Analytical/numerical kinematics and Peter Corke Robotics Toolbox (RVC) workspace checks used to confirm that the 28-point \textbf{``MAIN''} trajectory sits inside the reachable envelope[cite: 2, 5, 6].
