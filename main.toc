@@ -4,18 +4,7 @@
 \contentsline {section}{\numberline {1.3}Report Outline}{2}{section.1.3}%
 \contentsline {chapter}{\numberline {2}Mechanical Design and Kinematics}{3}{chapter.2}%
 \contentsline {section}{\numberline {2.1}CAD Assembly and Link Parameters}{3}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Denavit--Hartenberg (DH) Parameters}{3}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Forward Kinematics and Homogeneous Transformations}{4}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Inverse Kinematics Formulation}{4}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Jacobian Analysis and Singularities}{4}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Workspace Analysis using Peter Corke Robotics Toolbox}{5}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Model Definition in MATLAB (\texttt {SerialLink})}{5}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Workspace Generation via Joint-Limit Sampling}{5}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Reachability Verification for the ``MAIN'' Trajectory}{5}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Simulink Simulation and Hardware Actuation}{7}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Overview of the Simulink Model}{7}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Trajectory Generation and Coordinate Conversion}{7}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Inverse Kinematics, Forward Kinematics, and Jacobian}{7}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Simscape Multibody Subsystem}{8}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Signal Conditioning for Servo Actuation}{8}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Real-Time Hardware Actuation via MATLAB and Arduino}{8}{section.4.6}%
+\contentsline {section}{\numberline {2.2}Denavit--Hartenberg (DH) Parameters}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Forward Kinematics and Homogeneous Transformations}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Inverse Kinematics Formulation}{5}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Jacobian Analysis and Singularities}{5}{section.2.5}%

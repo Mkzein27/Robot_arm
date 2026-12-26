@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.25)  26 DEC 2026 09:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.25)  26 DEC 2026 21:45
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -548,7 +548,7 @@ Package: titlesec 2025/01/04 v2.17 Sectioning titles
 ) (C:\Users\BluRay\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count350
-) (main.aux (chapters/01_intro.aux) (chapters/02_kinematics.aux) (chapters/03_workspace_rvc.aux) (chapters/04_simulink_actuation.aux) (chapters/05_ros_moveit.aux) (chapters/06_results_conclusion.aux) (appendices/a_matlab_scripts.aux) (appendices/b_arduino_firmware.aux))
+) (main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 110.
@@ -629,7 +629,6 @@ Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count357
 Package hyperref Info: Link coloring OFF on input line 110.
- (main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
@@ -642,29 +641,47 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 118.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-{C:/Users/BluRay/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] (main.toc)
+{C:/Users/BluRay/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+No file main.toc.
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [1
+[1
 
-] (main.lof)
+]
+No file main.lof.
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [2
+[2
 
-] (main.lot)
+]
+No file main.lot.
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [3
+[3
 
 ]
 \openout2 = `chapters/01_intro.aux'.
 
  (chapters/01_intro.tex
 Chapter 1.
+
+LaTeX Warning: Reference `chap:kinematics' on page 1 undefined on input line 17.
+
+
+LaTeX Warning: Reference `chap:workspace' on page 1 undefined on input line 17.
+
+
+LaTeX Warning: Reference `chap:simulink' on page 1 undefined on input line 17.
+
+
+LaTeX Warning: Reference `arm:chapter' on page 1 undefined on input line 17.
+
+
+LaTeX Warning: Reference `chap:conclusion' on page 1 undefined on input line 17.
+
 )
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
@@ -680,45 +697,42 @@ l.130 \include{chapters/01_intro}
  (chapters/02_kinematics.tex
 Chapter 2.
 
+LaTeX Warning: Reference `fig:prototype' on page 3 undefined on input line 5.
+
+
 Overfull \hbox (6.6831pt too wide) in paragraph at lines 5--6
 \T1/cmr/m/n/12 The ma-nip-u-la-tor is mod-eled as a 3-DOF se-rial chain of rev-o-lute joints con-nect-ing \T1/cmtt/m/n/12 Arm_base\T1/cmr/m/n/12 ,
  []
+
+
+LaTeX Warning: File `robot_arm.jpg' not found on input line 9.
+
+
+chapters/02_kinematics.tex:9: Package pdftex.def Error: File `robot_arm.jpg' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.9 ...idth,trim=0 70 150 150,clip]{robot_arm.jpg}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
 
 [3
 
 
 
 
-]) [4]
+] [4]) [5]
 \openout2 = `chapters/03_workspace_rvc.aux'.
 
- (chapters/03_workspace_rvc.tex
-Chapter 3.
-LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <17.28> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 4.
-[5
 
-
-
-
-]) [6]
+No file chapters/03_workspace_rvc.tex.
 \openout2 = `chapters/04_simulink_actuation.aux'.
 
- (chapters/04_simulink_actuation.tex
-Chapter 4.
-[7
-
-
-
-
-]
-Overfull \hbox (0.98926pt too wide) in paragraph at lines 43--44
-\T1/cmr/m/n/12 in-vokes \T1/cmtt/m/n/12 launch \T1/cmr/m/n/12 if needed, sim-u-lates \T1/cmtt/m/n/12 FINAL_ASSM_backup1 \T1/cmr/m/n/12 up to \T1/cmtt/m/n/12 Tend = tpts(end)\T1/cmr/m/n/12 ,
- []
-
-[8]) [9]
+No file chapters/04_simulink_actuation.tex.
 \openout2 = `chapters/05_ros_moveit.aux'.
-
 
 No file chapters/05_ros_moveit.tex.
 \openout2 = `chapters/06_results_conclusion.aux'.
@@ -734,21 +748,34 @@ No file chapters/06_results_conclusion.tex.
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E0649B1FA0936B57A5346F8AEA16B2F1;5170.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  B3239ACA76C1849C43CD6BC0C7D75C24;2042.
  ) 
 Here is how much of TeX's memory you used:
- 25050 strings out of 467871
- 460413 string characters out of 5417891
- 848155 words of memory out of 5000000
- 53413 multiletter control sequences out of 15000+600000
- 650355 words of font info for 98 fonts, out of 8000000 for 9000
+ 24975 strings out of 467871
+ 458308 string characters out of 5417891
+ 837455 words of memory out of 5000000
+ 53392 multiletter control sequences out of 15000+600000
+ 648765 words of font info for 93 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,15n,94p,1255b,828s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1728.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1095.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti2488.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2074.pk><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (13 pages, 336527 bytes).
+ <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1095.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti2488.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\BluRay\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2074.pk><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/BluRay/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (9 pages, 253936 bytes).
 PDF statistics:
- 792 PDF objects out of 1000 (max. 8388607)
- 52 named destinations out of 1000 (max. 500000)
- 187 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 507 PDF objects out of 1000 (max. 8388607)
+ 32 named destinations out of 1000 (max. 500000)
+ 19 words of extra memory for PDF output out of 10000 (max. 10000000)
 
