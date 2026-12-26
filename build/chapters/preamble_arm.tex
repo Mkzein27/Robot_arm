@@ -1,0 +1,12 @@
+% Packages and styles needed by chapter_arm.tex
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{adjustbox}
+\usetikzlibrary{arrows.meta,positioning}
+\tikzset{
+  armbox/.style={every node/.style={draw, rounded corners, align=center,
+    inner sep=4pt, font=\small}},
+  armarrow/.style={-{Stealth}, thick,
+    every node/.style={draw=none, font=\scriptsize, inner sep=2pt}},
+}

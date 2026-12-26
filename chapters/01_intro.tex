@@ -1,16 +1,16 @@
 \chapter{Introduction}
 
 \section{Project Overview and Objectives}
-This report documents the modeling, simulation, workspace verification, and hardware actuation of a 5-degree-of-freedom (5-DOF) serial robotic arm tasked with autonomously writing the word \textbf{``MAIN''} (first letters of team members names). The primary engineering objective is to bridge offline CAD-driven trajectory generation with deterministic physical servo execution while maintaining smooth joint motion and verifiable end-effector reachability.
+This report documents the modeling, simulation, workspace verification, and hardware actuation of a 3-degree-of-freedom (3-DOF) serial robotic arm tasked with autonomously writing the word \textbf{``MAIN''} (first letters of team members names). The primary engineering objective is to bridge offline CAD-driven trajectory generation with deterministic physical servo execution while maintaining smooth joint motion and verifiable end-effector reachability.
 
 \section{System Architecture}
-The project spans four interconnected layers: hi
+The project spans four interconnected layers: 
 \begin{enumerate}
-    \item \textbf{Mechanical CAD and Multibody Model:} A 5-DOF revolute manipulator (\texttt{strut11}) comprising \texttt{Arm\_base\_1\_RIGID}, \texttt{Arm\_Waist\_1\_RIGID}, \texttt{Link\_1\_1\_RIGID}, \texttt{Link\_2\_1\_RIGID}, \texttt{Link\_3\_1\_RIGID}, and \texttt{Pencil\_holder\_2\_1\_RIGID}, evaluated alongside solid letter references for \textbf{M}, \textbf{A}, \textbf{I}, and \textbf{N}[cite: 7].
-    \item \textbf{Kinematic and Workspace Analysis:} Analytical/numerical kinematics and Peter Corke Robotics Toolbox (RVC) workspace checks used to confirm that the 28-point \textbf{``MAIN''} trajectory sits inside the reachable envelope[cite: 2, 5, 6].
-    \item \textbf{Simulink Simulation and Packet Generation:} The \texttt{FINAL\_ASSM\_backup1} model generates quintic polynomial trajectories, solves inverse kinematics, monitors the Jacobian and forward-transform feedback, and logs conditioned servo angles[cite: 1, 2, 5, 6, 8].
+    \item \textbf{Mechanical CAD and Multibody Model:} A 3-DOF revolute manipulator comprising \texttt{Arm\_base}, \texttt{Arm\_Waist}, \texttt{Upper\_arm}, \texttt{Forearm}, \texttt{Wrist}, and \texttt{Pencil\_holder}, evaluated alongside solid letter references for \textbf{M}, \textbf{A}, \textbf{I}, and \textbf{N}.
+    \item \textbf{Kinematic and Workspace Analysis:} Analytical/numerical kinematics and Peter Corke Robotics Toolbox (RVC) workspace checks used to confirm that the points to write \textbf{``MAIN''} trajectory sits inside the reachable envelope.
+    \item \textbf{Simulink Simulation and Packet Generation:} The  model generates quintic polynomial trajectories, solves inverse kinematics, monitors the Jacobian and forward-transform feedback, and logs conditioned servo angles.
     \item \textbf{Hardware Actuation:} The \texttt{run\_draw.m} script caches, resamples ($\Delta t = 0.02\,\text{s}$), speed-checks ($150^\circ/\text{s}$ limit), and streams 6-byte frames (\texttt{[255, q1..q5]}) over serial (\texttt{COM3}, $115{,}200\,\text{bps}$) to an Arduino controller.
 \end{enumerate}
 
 \section{Report Outline}
-Chapter~\ref{chap:kinematics} presents the kinematic formulation and Jacobian analysis. Chapter~\ref{chap:workspace} details workspace evaluation in Peter Corke RVC. Chapter~\ref{chap:simulink} covers the Simulink model and hardware actuation pipeline, followed by ROS/MoveIt planning, experimental comparisons, and appendices in the remainder of the document.
+First the simscape model will be expalined in details and present how the way points were obtained to reach the targeted points to write. Then the Moveit/ROS planning and experimental comparisons will be discussed and how the robot's workspace was obtained by Peter Corke's method . The remainder of the report will discuss how the robot was controlled using computer vision and lastly how it moved using an IMU sensor.   

@@ -1,0 +1,113 @@
+% Chapter: glove-controlled pen arm. Input this from your main document.
+\chapter{Glove-Controlled Pen-Holding Robot Arm}
+\label{arm:chapter}
+
+\section{Overview}
+A glove carrying an MPU6050 inertial sensor controls a five-servo arm that holds a pen. The sensor measures the hand, the PC computes the motion, and an Arduino drives the servos. The software runs on ROS~2 Humble under Ubuntu 22.04 (WSL2), with a Tkinter control panel and an RViz model. Figure~\ref{arm:fig:system} shows the signal path.
+
+\begin{figure}[!htb]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=7mm and 9mm]
+  \node (mpu) {MPU6050\\glove};
+  \node (ard) [right=of mpu] {Arduino\\angle filter};
+  \node (win) [right=of ard] {Windows\\serial bridge};
+  \node (ros) [right=of win] {ROS 2\\control};
+  \node (srv) [below=of ard] {5 servos\\and pen};
+  \node (gui) [below=of ros] {GUI\\and RViz};
+  \draw[armarrow] (mpu) -- node[above]{I\textsuperscript{2}C} (ard);
+  \draw[armarrow, <->] (ard) -- node[above]{USB} (win);
+  \draw[armarrow, <->] (win) -- node[above]{TCP} (ros);
+  \draw[armarrow] (ard) -- node[right]{PWM} (srv);
+  \draw[armarrow, <->] (ros) -- (gui);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Signal path from the hand to the pen.}
+\label{arm:fig:system}
+\end{figure}
+
+\section{Sensing and Communication}
+The MPU6050 contains an accelerometer, which senses gravity, and a gyroscope, which senses rotation rate. The accelerometer is disturbed by hand motion, while the integrated gyroscope drifts. The Arduino combines them every 20\,ms with a complementary filter:
+\begin{equation}
+\phi_k = 0.99\,(\phi_{k-1} + \omega_k \Delta t) + 0.01\,\phi_{\mathrm{acc},k}, \qquad \Delta t = 0.02\,\mathrm{s}.
+\end{equation}
+The same form is used for pitch. When the measured acceleration differs from $1g$ by $0.12g$ or more, only the gyroscope is used. Roll, pitch and acceleration magnitude are sent as text lines over serial at 115200 baud. A bridge on Windows forwards them to Ubuntu over TCP port 7777.
+
+\section{Software Architecture}
+The work is divided into ROS~2 nodes that exchange messages on topics (Figure~\ref{arm:fig:nodes}). The node \texttt{arduino\_bridge} owns the serial link, \texttt{pen\_controller} performs the control calculations, and \texttt{pen\_gui} provides the operator panel.
+
+\begin{figure}[!htb]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=22mm]
+  \node (b) {arduino\_bridge};
+  \node (c) [right=of b] {pen\_controller};
+  \node (g) [right=of c] {pen\_gui};
+  \node (r) [below=9mm of c] {robot\_state\_publisher\\and RViz};
+  \draw[armarrow] ([yshift=2mm]b.east) -- node[above]{glove} ([yshift=2mm]c.west);
+  \draw[armarrow] ([yshift=-2mm]c.west) -- node[below]{servo lines} ([yshift=-2mm]b.east);
+  \draw[armarrow] ([yshift=2mm]g.west) -- node[above]{command} ([yshift=2mm]c.east);
+  \draw[armarrow] ([yshift=-2mm]c.east) -- node[below]{state} ([yshift=-2mm]g.west);
+  \draw[armarrow] (c) -- node[right]{joint states} (r);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Main ROS 2 nodes and the data between them.}
+\label{arm:fig:nodes}
+\end{figure}
+
+The panel is built with Tkinter. Tkinter runs in the main thread and ROS in a background thread, joined by a thread-safe queue. Each button publishes the same text command that could be typed in the console.
+
+\section{Control}
+Figure~\ref{arm:fig:control} summarises one control step, which runs for each glove message.
+
+\begin{figure}[!htb]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=6mm]
+  \node (a) {Zero and\\dead zone};
+  \node (b) [right=of a] {Scale and\\smooth};
+  \node (c) [right=of b] {Pen\\position};
+  \node (d) [right=of c] {Joint\\angles};
+  \node (e) [right=of d] {Servo\\pulses};
+  \foreach \x/\y in {a/b, b/c, c/d, d/e} \draw[armarrow] (\x) -- (\y);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Control pipeline.}
+\label{arm:fig:control}
+\end{figure}
+
+\textbf{Filtering.} The starting hand angle is subtracted and tilts below $2.5^\circ$ are ignored. The result is scaled to $[-1,1]$ and passed twice through $y_k = y_{k-1} + 0.1\,(x_k - y_{k-1})$. Speed limits then prevent jumps.
+
+\textbf{PEN mode.} The tilt selects a point on the paper window. Joint angles are interpolated from a table of inverse-kinematics solutions computed in advance.
+
+\textbf{Pen-down mode.} Pitch moves the shoulder and elbow together and roll turns the base. With $u\in[-1,1]$ the reach command, each of the two joints follows
+\begin{equation}
+q = q_{\mathrm{mid}} + |u|\,(q_{\mathrm{end}} - q_{\mathrm{mid}}),
+\end{equation}
+where the end point is \emph{far} for $u \ge 0$ and \emph{near} otherwise. These points can be taught by touching the paper. Live inverse kinematics adds pen lift and height trim. A plane lock holds the tip height computed by the arm model.
+
+\textbf{Servo output.} Each angle is converted to a pulse width,
+\begin{equation}
+p = p_{\mathrm{center}} + d\,(q - q_{\mathrm{off}})\,k,
+\end{equation}
+with direction $d=\pm1$ and default gain $k = 591\,\mu$s/rad. Pulses are limited to 600--2350\,$\mu$s and change by at most 12\,$\mu$s per 20\,ms.
+
+\section{Operator Interface and Visualisation}
+The panel in Figure~\ref{arm:fig:screens} arms the arm, selects the mode, calibrates it and shows live data. RViz draws the commanded pose from the robot description file.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/arm_gui.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \centering\includegraphics[width=\linewidth]{figures/arm_rviz.png}
+\end{minipage}
+\caption{Control panel in PEN mode while re-zeroing (left) and the RViz model (right).}
+\label{arm:fig:screens}
+\end{figure}
+
+\section{Safety and Limitations}
+No pulses reach the servos before arming, and speed is limited on both the PC and the Arduino. If the PC stops sending, the Arduino holds the last pose.
+
+The servos return no position feedback, so the screen and RViz show commanded rather than measured angles. The paper height depends on calibration because there is no contact sensor, and servo play or sag can affect it. The software was checked with automated tests using a simulated Arduino. Elbow response and pen contact still need to be verified on the physical arm.

@@ -62,21 +62,62 @@
     showstringspaces=false
 }
 
+% --- Title Page Colors & Background ---
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{pagebg}{RGB}{225,240,255}       % background
+\definecolor{textclr}{RGB}{38,40,55}   % normal text
+\definecolor{titleclr}{RGB}{38,40,55}   % title
+\definecolor{armclr}{RGB}{255,150,40}     % robot arm
+
+\newcommand{\robotarm}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (21,29.7); % A4 page
+  \begin{scope}[transparency group, opacity=0.55]
+    % base
+    \fill[armclr] (3,1) rectangle (6,1.6);
+    \fill[armclr] (3.7,1.6) rectangle (5.3,2.5);
+    % links
+    \draw[armclr, line width=16pt, line cap=round] (4.5,2.5) -- (6.3,5.6);
+    \draw[armclr, line width=12pt, line cap=round] (6.3,5.6) -- (10.5,5.2);
+    \draw[armclr, line width=8pt,  line cap=round] (10.5,5.2) -- (12,3.6);
+    % joints
+    \foreach \p in {(4.5,2.5),(6.3,5.6),(10.5,5.2),(12,3.6)}
+      \filldraw[fill=pagebg, draw=armclr, line width=3pt] \p circle (0.3);
+    % pen
+    \draw[textclr, line width=3pt, -latex] (12,3.3) -- (12.6,2.1);
+    % writing surface
+    \draw[textclr, line width=1pt] (8.5,1.6) -- (17,1.6);
+    \node[textclr, anchor=south east, font=\Huge\itshape] at (12.6,1.7) {MAIN};
+  \end{scope}
+\end{tikzpicture}}
+
 % --- Bibliography & Hyperlinks ---
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
 % --- Metadata ---
 \title{%
-    \textbf{Design, Kinematic Modeling, Simulation, and Real-Time Actuation of a 5-DOF Robotic Arm for Autonomous Writing}\\[0.4em]
+    \textcolor{titleclr}{\textbf{Design, Kinematic Modeling, Simulation, and Real-Time Actuation of a 3-DOF Robotic Arm for Autonomous Writing}}\\[0.4em]
     \large Trajectory Execution of ``MAIN'' via Simulink, Peter Corke, and ROS/MoveIt
 }
-\author{Your Name / Team Members}
-\date{\today}
+\author{Ahmed Nader Hamdy - 10124\\Nour Mahmoud Hosny - 10288\\Maya Abdelatif Elmekky - 10244\\Mohamed Khaled Mohamed - 10252\\Abdelrahman Amr Elgamal - 10198\\Ibrahim Nour Elhadad - 10117}
+\date{26-12-2026}
 
+\usepackage{titlesec}
+\titleformat{\chapter}{\huge\bfseries}{}{0pt}{}
 \begin{document}
 
-\maketitle
+% --- Title Page ---
+\pagecolor{pagebg}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\robotarm}}
+\begingroup
+  \color{textclr}
+  \maketitle
+\endgroup
+\nopagecolor % other pages stay white
+
 \pagenumbering{roman}
 \tableofcontents
 \listoffigures
@@ -93,9 +134,7 @@
 \include{chapters/05_ros_moveit}
 \include{chapters/06_results_conclusion}
 
-% --- Bibliography ---
-\bibliographystyle{IEEEtran}
-\bibliography{references}
+
 
 % --- Appendices ---
 \appendix
