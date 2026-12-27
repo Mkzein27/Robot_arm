@@ -5,7 +5,7 @@
 \usepackage{preamble/robotlib}
 
 \hypersetup{
-  pdftitle={Design, Kinematic Modeling, Simulation, and Real-Time Actuation of a Robotic Arm for Autonomous Writing},
+  pdftitle={Design, Kinematic Modeling, Simulation, and Real-Time Actuation of a 3-DOF Robotic Arm for Autonomous and Teleoperated Writing},
   pdfauthor={Ahmed Nader Hamdy, Nour Mahmoud Hosny, Maya Abdelatif Elmekky, Mohamed Khaled Mohamed, Abdelrahman Amr Elgamal, Ibrahim Nour Elhadad}
 }
 
@@ -14,42 +14,67 @@
 %% ===================== COVER PAGE =====================
 \pagenumbering{Alph}
 \begin{titlepage}
-\begin{tikzpicture}[remember picture,overlay]
-  \fill[black] (current page.south west) rectangle (current page.north east);
-  \node[anchor=south west,inner sep=0] at (current page.south west)
-    {\includegraphics[width=18.5cm]{robot_arm.jpg}};
+\centering
 
-  % Top title block with crimson accent bar
-  \node[anchor=north,text=white,align=center,text width=17.5cm,font=\sffamily] (titleblock)
-    at ([yshift=-1.4cm]current page.north)
-    {\bfseries\fontsize{20}{26}\selectfont
-      Design, Kinematic Modeling,\\
-      Simulation, and Real-Time Actuation\\
-      of a 3-DOF Robotic Arm for\\
-      Autonomous and TeleoperationWriting\par
-     \vspace{3.5mm}
-     {\color{rCrimson!80!white}\rule{9cm}{1.6pt}}\par
-     \vspace{3.5mm}
-     \mdseries\large\color{rWarmGray}
-      Writing ``MAIN'' with Simulink  and ROS 2
-      and Glove Control with ROS~2};
+% Top crimson accent bar (matches header rule style)
+{\color{vRule}\rule{\linewidth}{2pt}}\par
+\vspace{8mm}
 
-  % Team table & date (bottom right)
-  \node[anchor=south east,text=white,align=right,font=\sffamily]
-    at ([xshift=-1.4cm,yshift=1.6cm]current page.south east)
-    {{\color{rCrimson!55!white}\footnotesize\bfseries\MakeUppercase{Project Team}}\\[4pt]
-     \renewcommand{\arraystretch}{1.25}%
-     \begin{tabular}{@{}lr@{}}
-       Ahmed Nader Hamdy      & \color{rCrimson!45!white}10124\\
-       Nour Mahmoud Hosny     & \color{rCrimson!45!white}10288\\
-       Maya Abdelatif Elmekky & \color{rCrimson!45!white}10244\\
-       Mohamed Khaled Mohamed & \color{rCrimson!45!white}10252\\
-       Abdelrahman Amr Elgamal& \color{rCrimson!45!white}10198\\
-       Ibrahim Nour Elhadad   & \color{rCrimson!45!white}10117
-     \end{tabular}\\[6mm]
-     {\color{rCrimson!80!white}\rule{4.2cm}{0.8pt}}\\[3mm]
-     {\small\color{rWarmGray} 26 December 2026}};
-\end{tikzpicture}
+% University emblem & institution details
+\safeimg[0.44\linewidth]{alex_uni.png}\par
+\vspace{4mm}
+{\large\bfseries\color{vHeading}\MakeUppercase{Alexandria University}\par}
+\vspace{1.5mm}
+{\normalsize\color{vHeading} Faculty of Engineering \;\textcolor{vRule}{|}\; Department of Mechatronics Engineering\par}
+\vspace{1.5mm}
+{\normalsize\color{vHeading} Introduction to Mechatronics \;\textcolor{vRule}{|}\; Industrial Robotics\par}
+
+
+\vfill
+
+% Title block framed in the report's Charcoal / Crimson / Warm Gray theme
+{\color{vRule}\rule{\linewidth}{1.2pt}}\par
+\vspace{0pt}
+\colorbox{rWarmGray}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \centering
+    \vspace{5mm}
+    {\bfseries\color{vHeading}\fontsize{22}{28}\selectfont
+      Design, Kinematic Modeling, Simulation,\\
+      and Real-Time Actuation of a\\
+      3-DOF Robotic Arm for\\
+      Autonomous and Teleoperated Writing\par}
+    \vspace{5mm}
+    {\large\color{vSubHeading}
+      Writing ``MAIN'' with MATLAB/Simulink\\
+      and Glove Control with ROS~2\par}
+    \vspace{7mm}
+  }%
+}\par
+\vspace{0pt}
+{\color{vRule}\rule{\linewidth}{1.2pt}}\par
+
+\vfill
+
+% Team table styled consistently with report tables (vTableHead / vTableSide / vTableLine)
+{\vtabfont\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1.3}\arrayrulecolor{vTableLine}%
+\begin{tabular}{|>{\raggedright\arraybackslash}m{6.8cm}|>{\columncolor{vTableSide}\bfseries\color{vHeading}\centering\arraybackslash}m{2.6cm}|}
+  \hhline{|-|-|}
+  \rowcolor{vTableHead}\multicolumn{1}{|c|}{\bfseries\color{white}Project Team} & \multicolumn{1}{c|}{\bfseries\color{white}Student ID} \\
+  \hhline{|-|-|}
+  Ahmed Nader Hamdy       & 10124 \\ \hhline{|-|-|}
+  Nour Mahmoud Hosny      & 10288 \\ \hhline{|-|-|}
+  Maya Abdelatif Elmekky  & 10244 \\ \hhline{|-|-|}
+  Mohamed Khaled Mohamed  & 10252 \\ \hhline{|-|-|}
+  Abdelrahman Amr Elgamal & 10198 \\ \hhline{|-|-|}
+  Ibrahim Nour Elhadad    & 10117 \\ \hhline{|-|-|}
+\end{tabular}}\par
+
+\vfill
+
+{\color{vRule}\rule{5cm}{0.8pt}}\par
+\vspace{2.5mm}
+{\normalsize\bfseries\color{vHeading} 26 December 2026\par}
 \end{titlepage}
 
 %% ===================== FRONT MATTER =====================

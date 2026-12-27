@@ -8,11 +8,3 @@ Before committing physical writing waypoints, the kinematic chain is reconstruct
 To approximate the reachable volume without assuming closed-form invertibility, joint configurations $\qvec^{(k)}$ are sampled across each joint's mechanical limits (uniform grid or Monte Carlo sampling) and mapped through forward kinematics to collect point clouds $\mathbf{p}^{(k)} = \mathbf{t}\!\left(\texttt{fkine}(\qvec^{(k)})\right)$, as illustrated in \cref{fig:corke_workspace}.
 
 \fig[0.82\linewidth]{corke_workspace.png}{Reachable workspace point cloud and writing plane slice generated with Peter Corke RVC.}{corke_workspace}
-
-\section{Reachability Verification for the ``MAIN'' Trajectory}
-The Cartesian waypoints are evaluated against the sampled workspace envelope and tested for feasible IK solutions. Key checks recorded in this stage include:
-\begin{itemize}
-    \item \textbf{Plane Intersection:} Confirming the writing surface $z$-height sits inside the dexterous mid-reach band rather than near the outer boundary.
-    \item \textbf{Stroke Continuity:} Checking that pen-up/pen-down transitions between \textbf{M}, \textbf{A}, \textbf{I}, and \textbf{N} avoid workspace holes and large joint flips.
-    \item \textbf{Margin to Limits:} Flagging waypoints that force shoulder/elbow joints against saturation limits before Simulink batch runs.
-\end{itemize}

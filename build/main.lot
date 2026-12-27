@@ -1,8 +1,8 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces DH parameters of the manipulator (joints 4 and 5 are locked in the experiments).}}{3}{table.caption.6}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces DH parameters of the manipulator (joints 4 and 5 are locked in the experiments).}}{2}{table.caption.6}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Hardware streaming and safety parameters in \texttt {run\_draw.m}.}}{7}{table.caption.10}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Hardware streaming and safety parameters in \texttt {run\_draw.m}.}}{6}{table.caption.10}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

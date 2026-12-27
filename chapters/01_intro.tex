@@ -16,8 +16,7 @@ write by hand motion using an inertial glove.
 \begin{enumerate}
     \item Build a multibody model of the arm from CAD and derive its forward
           and inverse kinematics and Jacobian for the three active joints.
-    \item Verify that every waypoint of the word lies inside the reachable
-          workspace of the 3-DOF configuration.
+    \item Generate point-cloud approximations of the reachable workspace.
     \item Generate quintic-polynomial trajectories that stop at every waypoint
           and lift the pen between letters, and report the resulting pen tilt
           across the writing area.
@@ -54,8 +53,6 @@ write by hand motion using an inertial glove.
           \texttt{Link\_1}, \texttt{Link\_2}, \texttt{Link\_3} and
           \texttt{Pencil\_holder}, with its Denavit--Hartenberg parameters,
           kinematics and Jacobian analysis for the three active joints.
-    \item \textbf{Workspace verification} (\Cref{chap:workspace}): the letter
-          waypoints are checked against the reachable envelope.
     \item \textbf{Simulation} (\Cref{chap:simulink}): Simulink generates the
           quintic trajectories, solves the inverse kinematics, and logs the
           servo angles.
