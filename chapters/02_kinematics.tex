@@ -2,12 +2,25 @@
 \label{chap:kinematics}
 
 \section{CAD Assembly and Link Parameters}
-The manipulator is modeled as a 3-DOF serial chain of revolute joints connecting \texttt{Arm\_base}, \texttt{Arm\_Waist}, \texttt{Upper\_arm}, \texttt{Forearm}, \texttt{Wrist}, and \texttt{Pencil\_holder}.IT was designed on Solidworks with the desired dimensions and axis were put on each joint rekative to each other to correctly obtain the DH table.
+The manipulator is modeled as a serial chain of revolute joints connecting
+\texttt{Arm\_base}, \texttt{Arm\_Waist}, \texttt{Link\_1}, \texttt{Link\_2},
+\texttt{Link\_3}, and \texttt{Pencil\_holder}. It was designed in SolidWorks to
+the target dimensions, with reference axes placed on each joint relative to its
+neighbours to extract the Denavit--Hartenberg (DH) parameters accurately.
+The arm has five revolute joints. For the experiments, joints~4 and~5 are
+locked at fixed angles, so \texttt{Link\_2}, \texttt{Link\_3}, and
+\texttt{Pencil\_holder} move as one rigid body and the arm operates as a
+3-DOF manipulator that positions the pen. \Cref{fig:robot_arm} shows the
+assembled physical manipulator holding the writing pen.
+
+\fig[0.7\linewidth]{robot_assembly.png}{Robotic arm assembly}{robot_arm}
 
 \section{Denavit--Hartenberg (DH) Parameters}
-Assigning frame $i$ to joint $i \in \{1,\dots,5\}$ with joint angles $q_i$, link offsets $d_i$, link lengths $a_i$, and twists $\alpha_i$, the standard DH transformation from frame $i-1$ to frame $i$ is:
+Assigning frame $i$ to active joint $i \in \{1,2,3\}$ with joint angles $q_i$,
+link offsets $d_i$, link lengths $a_i$, and twists $\alpha_i$, the standard DH
+transformation from frame $i-1$ to frame $i$ is:
 \begin{equation}
-    {}^{i-1}\mathbf{T}_i(q_i) =
+    \Tmat{i-1}{i}(q_i) =
     \begin{bmatrix}
         \cos q_i & -\sin q_i \cos\alpha_i & \sin q_i \sin\alpha_i & a_i \cos q_i \\
         \sin q_i & \cos q_i \cos\alpha_i & -\cos q_i \sin\alpha_i & a_i \sin q_i \\
@@ -15,51 +28,11 @@ Assigning frame $i$ to joint $i \in \{1,\dots,5\}$ with joint angles $q_i$, link
         0 & 0 & 0 & 1
     \end{bmatrix}.
 \end{equation}
-
-\begin{table}[htbp]
-    \centering
-    \caption{Placeholder DH parameter table for the 5-DOF manipulator (populate with measured CAD values).}
-    \label{tab:dh_params}
-    \begin{tabular}{ccccc}
-        \toprule
-        Joint $i$ & $\theta_i$ (rad) & $d_i$ (m) & $a_i$ (m) & $\alpha_i$ (rad) \\
-        \midrule
-        1 (Waist) & $q_1$ & $d_1$ & $a_1$ & $\alpha_1$ \\
-        2 (Shoulder) & $q_2$ & $d_2$ & $a_2$ & $\alpha_2$ \\
-        3 (Elbow) & $q_3$ & $d_3$ & $a_3$ & $\alpha_3$ \\
-        4 (Wrist Pitch) & $q_4$ & $d_4$ & $a_4$ & $\alpha_4$ \\
-        5 (Tool/Holder) & $q_5$ & $d_5$ & $a_5$ & $\alpha_5$ \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\section{Forward Kinematics and Homogeneous Transformations}
-The overall forward kinematics from the base frame to the end-effector frame is:
-\begin{equation}
-    {}^0\mathbf{T}_5(\mathbf{q}) = \prod_{i=1}^{5} {}^{i-1}\mathbf{T}_i(q_i) =
-    \begin{bmatrix}
-        \mathbf{R}(\mathbf{q}) & \mathbf{p}(\mathbf{q}) \\
-        \mathbf{0}_{1\times 3} & 1
-    \end{bmatrix},
-\end{equation}
-where $\mathbf{p}(\mathbf{q}) \in \mathbb{R}^3$ is the pencil-tip position and $\mathbf{R}(\mathbf{q}) \in SO(3)$ is its orientation.
-
-\section{Inverse Kinematics Formulation}
-Because a 3-DOF arm cannot arbitrarily track all six spatial degrees of freedom simultaneously, inverse kinematics (IK) is formulated as a weighted pose-error minimization:
-\begin{equation}
-    \mathbf{q}^* = \arg\min_{\mathbf{q} \in [\mathbf{q}_{\min},\mathbf{q}_{\max}]}
-    \left\| \mathbf{W}\,\mathbf{e}\!\left({}^0\mathbf{T}_5(\mathbf{q}),\, \mathbf{T}_{\text{des}}\right) \right\|_2^2,
-\end{equation}
-where $\mathbf{W} \in \mathbb{R}^{6\times 6}$ reflects the $1\times 6$ orientation/position tolerance weights and $\mathbf{q}_{\text{init}}$ seeds the solver to preserve branch continuity across adjacent \textbf{``MAIN''} strokes[cite: 1, 5].
-
-\section{Jacobian Analysis and Singularities}
-The geometric Jacobian $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{6\times 5}$ maps joint rates $\dot{\mathbf{q}}$ to spatial twist $\mathbf{v} = [\mathbf{v}_p^\top,\; \boldsymbol{\omega}^\top]^\top$:
-\begin{equation}
-    \mathbf{v} = \mathbf{J}(\mathbf{q})\,\dot{\mathbf{q}}, \qquad
-    \mathbf{J}(\mathbf{q}) =
-    \begin{bmatrix}
-        \mathbf{J}_v(\mathbf{q}) \\
-        \mathbf{J}_\omega(\mathbf{q})
-    \end{bmatrix}.
-\end{equation}
-Rank deficiency in $\mathbf{J}_v(\mathbf{q})$ (such as full arm extension, elbow lock, or waist-aligned vertical reach) indicates kinematic singularities where Cartesian pen velocity requires excessive joint speeds.
+\begin{vtab}{DH parameters of the manipulator (joints 4 and 5 are locked in the experiments).}{dh_params}{5}
+    \vhead Joint $i$ & $\theta_i$ (\si{\degree}) & $d_i$ (\si{\centi\meter}) & $a_i$ (\si{\centi\meter}) & $\alpha_i$ (\si{\degree}) \rr
+    1 (Waist)         & $q_1$        & 9.628  & 1.391  & 90  \rr
+    2 (Shoulder)      & $q_2 + 90$   & 0.400  & 12.000 & 0   \rr
+    3 (Elbow)         & $q_3$        & 0.550  & 0.530  & 90  \rr
+    4 (Forearm roll)  & $q_4 - 90$   & 11.525 & 0.500  & -90 \rr
+    5 (Pen holder)    & $q_5 - 90$   & -8.900 & 7.650  & 0   \rr
+\end{vtab}

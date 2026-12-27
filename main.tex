@@ -1,59 +1,72 @@
-\documentclass[12pt,a4paper]{report}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{setspace,parskip}
-\onehalfspacing
-\usepackage{amsmath,amssymb,graphicx,float,xcolor,titlesec}
-\graphicspath{{figures/}}
-\usepackage[font=small,labelfont=bf]{caption}
-\usepackage{tikz,adjustbox}
-\usetikzlibrary{arrows.meta,positioning}
-\tikzset{
-  armbox/.style={every node/.style={draw, rounded corners, align=center, inner sep=4pt, font=\small}},
-  armarrow/.style={-{Stealth}, thick, every node/.style={draw=none, font=\scriptsize, inner sep=2pt}},
+\documentclass[11pt,a4paper]{report}
+
+% Use [final] to hide \todo{} and \owner{} draft notes before submission:
+% \usepackage[final]{preamble/robotlib}
+\usepackage{preamble/robotlib}
+
+\hypersetup{
+  pdftitle={Design, Kinematic Modeling, Simulation, and Real-Time Actuation of a Robotic Arm for Autonomous Writing},
+  pdfauthor={Ahmed Nader Hamdy, Nour Mahmoud Hosny, Maya Abdelatif Elmekky, Mohamed Khaled Mohamed, Abdelrahman Amr Elgamal, Ibrahim Nour Elhadad}
 }
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Design, Modeling and Control of a Robotic Arm for Autonomous Writing}}
-\titleformat{\chapter}{\huge\bfseries}{\thechapter}{0.6em}{}
-\titlespacing*{\chapter}{0pt}{0pt}{24pt}
-\emergencystretch=3em
 
 \begin{document}
 
+%% ===================== COVER PAGE =====================
+\pagenumbering{Alph}
 \begin{titlepage}
 \begin{tikzpicture}[remember picture,overlay]
   \fill[black] (current page.south west) rectangle (current page.north east);
   \node[anchor=south west,inner sep=0] at (current page.south west)
-    {\includegraphics[width=19.3cm]{robot_arm.jpg}};
-  \node[anchor=north,text=white,align=center,text width=18cm] at ([yshift=-1.2cm]current page.north)
-    {\sffamily\bfseries\fontsize{20}{26}\selectfont Design, Kinematic Modeling,\\Simulation, and Real-Time Actuation\\of a 4-DOF Robotic Arm\\for Autonomous Writing\par
-     \vspace{4mm}\mdseries\large\color{yellow!85!orange} Writing ``MAIN'' with Simulink and Peter Corke Toolbox,\\and Glove Control with ROS~2};
-  \node[anchor=south east,text=white,align=right] at ([xshift=-1.5cm,yshift=1.8cm]current page.south east)
-    {\sffamily\renewcommand{\arraystretch}{1.25}%
+    {\includegraphics[width=18.5cm]{robot_arm.jpg}};
+
+  % Top title block with crimson accent bar
+  \node[anchor=north,text=white,align=center,text width=17.5cm,font=\sffamily] (titleblock)
+    at ([yshift=-1.4cm]current page.north)
+    {\bfseries\fontsize{20}{26}\selectfont
+      Design, Kinematic Modeling,\\
+      Simulation, and Real-Time Actuation\\
+      of a 3-DOF Robotic Arm for\\
+      Autonomous and TeleoperationWriting\par
+     \vspace{3.5mm}
+     {\color{rCrimson!80!white}\rule{9cm}{1.6pt}}\par
+     \vspace{3.5mm}
+     \mdseries\large\color{rWarmGray}
+      Writing ``MAIN'' with Simulink  and ROS 2
+      and Glove Control with ROS~2};
+
+  % Team table & date (bottom right)
+  \node[anchor=south east,text=white,align=right,font=\sffamily]
+    at ([xshift=-1.4cm,yshift=1.6cm]current page.south east)
+    {{\color{rCrimson!55!white}\footnotesize\bfseries\MakeUppercase{Project Team}}\\[4pt]
+     \renewcommand{\arraystretch}{1.25}%
      \begin{tabular}{@{}lr@{}}
-     Ahmed Nader Hamdy & 10124\\
-     Nour Mahmoud Hosny & 10288\\
-     Maya Abdelatif Elmekky & 10244\\
-     Mohamed Khaled Mohamed & 10252\\
-     Abdelrahman Amr Elgamal & 10198\\
-     Ibrahim Nour Elhadad & 10117
-     \end{tabular}\\[5mm]
-     26 December 2026};
+       Ahmed Nader Hamdy      & \color{rCrimson!45!white}10124\\
+       Nour Mahmoud Hosny     & \color{rCrimson!45!white}10288\\
+       Maya Abdelatif Elmekky & \color{rCrimson!45!white}10244\\
+       Mohamed Khaled Mohamed & \color{rCrimson!45!white}10252\\
+       Abdelrahman Amr Elgamal& \color{rCrimson!45!white}10198\\
+       Ibrahim Nour Elhadad   & \color{rCrimson!45!white}10117
+     \end{tabular}\\[6mm]
+     {\color{rCrimson!80!white}\rule{4.2cm}{0.8pt}}\\[3mm]
+     {\small\color{rWarmGray} 26 December 2026}};
 \end{tikzpicture}
 \end{titlepage}
 
+%% ===================== FRONT MATTER =====================
 \pagenumbering{roman}
 \tableofcontents
+\clearpage
 \listoffigures
+\listoftables
 \clearpage
 \pagenumbering{arabic}
 
+%% ===================== CHAPTERS =====================
 \include{chapters/01_intro}
 \include{chapters/02_kinematics}
-\include{chapters/03_workspace}
-\include{chapters/04_simulink}
+\include{chapters/03_workspace_rvc}
+\include{chapters/04_simulink_actuation}
 \include{chapters/05_glove}
 \include{chapters/06_conclusion}
+
 \end{document}

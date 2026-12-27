@@ -1,0 +1,256 @@
+%% ============================================================
+%%  robotlib.sty  --  shared layout library for the Robotic Arm report
+%%  Adapted from viscolib.sty for the LaTeX `report` document class.
+%%  Usage in main.tex:   \usepackage{preamble/robotlib}        (draft mode)
+%%                       \usepackage[final]{preamble/robotlib}  (hides TODOs/owner tags)
+%%  Every chapter file can use everything defined here.
+%% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preamble/robotlib}[2026/12/27 Robotic Arm report library]
+
+\newif\ifnotes \notestrue
+\DeclareOption{final}{\notesfalse}
+\ProcessOptions\relax
+
+%% ---------- Page & fonts ----------
+\RequirePackage[a4paper,margin=2.2cm]{geometry}
+\RequirePackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}
+\RequirePackage[expansion=false]{microtype}
+\RequirePackage[table,dvipsnames]{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\emergencystretch=3em
+\widowpenalty=10000
+\clubpenalty=10000
+
+\definecolor{rCharcoal}{HTML}{1F1F1F}
+\definecolor{rCrimson}{HTML}{7A2021}
+\definecolor{rWarmGray}{HTML}{F2EFEF}
+%  Aliases kept for compatibility (hyperref, infobox, \owner, \memberbox)
+\colorlet{vNavy}{rCharcoal}
+\colorlet{vBlue}{rCrimson}
+\colorlet{vOrange}{rCrimson}
+
+\colorlet{vHeading}{rCharcoal}
+\colorlet{vSubHeading}{rCrimson}
+\colorlet{vRule}{rCrimson}
+\colorlet{vTableHead}{rCharcoal}
+\colorlet{vTableSide}{rWarmGray}
+\colorlet{vTableLine}{black!50}
+%% ---------- Maths, units, tables, graphics ----------
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{siunitx}
+\sisetup{per-mode=symbol,mode=match}
+\RequirePackage{graphicx,float,placeins}
+\RequirePackage{wrapfig}
+\RequirePackage{caption,subcaption}
+\RequirePackage{booktabs,array,tabularx,multirow,longtable,hhline}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\RequirePackage{adjustbox}
+\RequirePackage{pgfgantt}
+\RequirePackage{listings}
+\RequirePackage{tcolorbox}
+\RequirePackage[colorlinks=true,linkcolor=vNavy,urlcolor=vOrange,citecolor=vNavy,plainpages=false,pdfpagelabels=true]{hyperref}
+\RequirePackage[capitalise,noabbrev]{cleveref}   % must be loaded after hyperref
+
+\usetikzlibrary{arrows.meta,positioning}
+\tikzset{
+  armbox/.style={every node/.style={draw=vHeading, fill=vHeading!6, rounded corners=3pt,
+    align=center, inner sep=5pt, font=\small\sffamily, text=vHeading, line width=0.7pt}},
+  armarrow/.style={-{Stealth[length=5pt]}, thick, draw=vRule,
+    every node/.style={draw=none, fill=none, font=\scriptsize\sffamily, text=black!80, inner sep=2pt}},
+}
+
+%% ---------- Headings, header/footer, captions ----------
+%  Chapter titles (numbered: orange badge + navy title + orange underline)
+\titleformat{\chapter}[hang]
+  {\LARGE\bfseries\color{vHeading}}
+  {\colorbox{vRule}{\makebox[1.4em][c]{\color{white}\thechapter}}\hspace{0.55em}}
+  {0pt}
+  {}
+  [\vspace{4pt}{\color{vRule}\titlerule[1.2pt]}]
+\titleformat{name=\chapter,numberless}[hang]
+  {\LARGE\bfseries\color{vHeading}}
+  {}
+  {0pt}
+  {}
+  [\vspace{4pt}{\color{vRule}\titlerule[1.2pt]}]
+
+\titleformat{\section}{\Large\bfseries\color{vHeading}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{vSubHeading}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{vSubHeading}}{\thesubsubsection}{0.6em}{}
+
+%  ---- VERTICAL SPACING (tweak the numbers here) -------------------------------
+%  \titlespacing*{cmd}{left}{space ABOVE the heading}{space BELOW the heading}
+\titlespacing*{\chapter}{0pt}{-12pt}{14pt}
+\titlespacing*{\section}{0pt}{1.0em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.2em}
+\titlespacing*{\subsubsection}{0pt}{0.5em}{0.15em}
+
+\newcommand{\vstretch}{1.12}   % table row height factor; 1 = tightest
+\newcommand{\vtabfont}{\fontsize{9.5}{11.5}\selectfont}
+\newcommand{\vtabsep}{4.5pt}   % left/right cell padding in tables (LaTeX default is 6pt)
+
+%  Space around figures/tables (floats) and displayed equations
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\g@addto@macro\normalsize{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}}
+%  ------------------------------------------------------------------------------
+
+\setlength{\headheight}{15pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{vHeading}Robotic Arm Design \& Control}
+\fancyhead[R]{\small\color{vHeading}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{vHeading}\thepage}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\headrule}{{\color{vRule}\hrule height \headrulewidth width\headwidth}\vskip-\headrulewidth}
+
+%  Clean chapter-opening pages (keep footer consistent, no running header)
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{vHeading}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\headrule}{}%
+}
+
+\captionsetup{font=small,labelfont={bf,color=vHeading},labelsep=period,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+%% ---------- Units (siunitx) ----------
+\DeclareSIUnit\rpm{rpm}
+\DeclareSIUnit\bps{bps}
+\DeclareSIUnit\EGP{EGP}
+%  Examples:  \SI{0.02}{\second}   \SI{150}{\degree\per\second}   \SI{115200}{\bps}   \SI{600}{\micro\second}
+
+%% ---------- Notation shortcuts ----------
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Tmat}[2]{{}^{#1}\mathbf{T}_{#2}}
+\newcommand{\qvec}{\mathbf{q}}
+\newcommand{\Jmat}{\mathbf{J}}
+
+%% ---------- Draft helpers (hidden with [final]) ----------
+\newcommand{\todo}[1]{\ifnotes{\textcolor{red}{\textbf{[TODO: #1]}}}\fi}
+\newcommand{\owner}[1]{\ifnotes{\par\vspace{-0.3\parskip}\noindent{\footnotesize\textsc{\color{vOrange}Owner: #1}}\par\vspace{-0.3\parskip}}\fi}
+\newcommand{\tbd}{\textcolor{red}{TBD}}
+
+%% ---------- Images (placeholder box if the file is missing) ----------
+%  Searches direct path, figures/, chapters/figures/, and chapters/ automatically.
+\graphicspath{{figures/}{chapters/figures/}}
+\newcommand{\figdir}{figures/}
+\newcommand{\figdiralt}{chapters/figures/}
+\newcommand{\safeimg}[2][0.8\linewidth]{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{%
+    \IfFileExists{\figdir#2}{\includegraphics[width=#1]{\figdir#2}}{%
+      \IfFileExists{\figdiralt#2}{\includegraphics[width=#1]{\figdiralt#2}}{%
+        \IfFileExists{chapters/#2}{\includegraphics[width=#1]{chapters/#2}}{%
+          \fbox{\parbox[c][3.2cm][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}%
+            {\centering\footnotesize\color{gray}[Figure placeholder]\\\texttt{\detokenize{#2}}}}}}}}}
+
+%  \fig[width]{file}{caption}{label}          -> reference with \cref{fig:label}
+\newcommand{\fig}[4][0.8\linewidth]{%
+  \begin{figure}[htbp]\centering
+    \safeimg[#1]{#2}\caption{#3}\label{fig:#4}
+  \end{figure}}
+
+%  \figwrap[r|l]{width}{file}{caption}{label} -> text wraps around the figure
+\newcommand{\figwrap}[5][r]{%
+  \begin{wrapfigure}{#1}{#2}\centering
+    \safeimg[\linewidth]{#3}\caption{#4}\label{fig:#5}
+  \end{wrapfigure}}
+
+%  \figtwo{file1}{sub-caption1}{file2}{sub-caption2}{main caption}{label}
+\newcommand{\figtwo}[6]{%
+  \begin{figure}[htbp]\centering
+    \begin{subfigure}[t]{0.48\linewidth}\centering\safeimg[\linewidth]{#1}\caption{#2}\end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\linewidth}\centering\safeimg[\linewidth]{#3}\caption{#4}\end{subfigure}
+    \caption{#5}\label{fig:#6}
+  \end{figure}}
+
+%% ---------- Tables ----------
+%  \begin{vtable}{caption}{label} ... \end{vtable}  -> reference with \cref{tab:label}
+\newenvironment{vtable}[2]{%
+  \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}%
+  \caption{#1}\label{tab:#2}}{\end{table}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}      % centred stretchy column for tabularx
+\newcommand{\hdrrow}{\rowcolor{vTableHead}}
+\newcommand{\hdr}[1]{\textbf{\color{white}#1}}
+
+%  ---- Styled grid tables ----
+%  \begin{vtab}{Caption}{label}{NUMBER OF COLUMNS}      first column coloured (vTableSide)
+%     \vhead Col A & Col B & Col C \rr                  header row (vTableHead, bold white)
+%     Row 1  & 10 & \vneg{-5} \rr                        \rr = end of row + horizontal line
+%  \end{vtab}
+%  \begin{vtabplain}{Caption}{label}{N} ... \end{vtabplain}   same without coloured first column
+\newdimen\vcw \newcount\vcn
+\newcommand{\vsetw}[1]{\vcn=#1\relax\vcw=\linewidth
+  \advance\vcw by -\vcn\tabcolsep \advance\vcw by -\vcn\tabcolsep
+  \advance\vcw by -\vcn\arrayrulewidth \advance\vcw by -\arrayrulewidth
+  \divide\vcw by \vcn\edef\vhl{|*{\the\vcn}{-|}}}
+\newcolumntype{H}{>{\columncolor{vTableSide}\bfseries\ifvheadrow\color{white}\else\color{vHeading}\fi\centering\arraybackslash}m{\vcw}}
+\newif\ifvheadrow
+\newcolumntype{G}{>{\ifvheadrow\bfseries\color{white}\fi\centering\arraybackslash}m{\vcw}}
+\newcommand{\vhead}{\rowcolor{vTableHead}}
+\newcommand{\rr}{\global\vheadrowfalse\\\expandafter\hhline\expandafter{\vhl}}
+\newcommand{\vtotalpct}{15}
+\newcommand{\vtotal}{\rowcolor{vRule!\vtotalpct}\color{black}\bfseries}
+\newcommand{\vbul}[1]{\renewcommand{\arraystretch}{1}\setlength{\extrarowheight}{0pt}\begin{tabular}{@{\textbullet\hspace{0.45em}}>{\raggedright\arraybackslash}p{\dimexpr\vcw-2\tabcolsep-1.3em\relax}@{}}#1\end{tabular}}
+\newcommand{\vneg}[1]{\textcolor{red}{#1}}
+\newcommand{\vpos}[1]{\textcolor{OliveGreen}{#1}}
+\newenvironment{vtab}[3]{%
+  \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}%
+  \caption{#1}\label{tab:#2}\vsetw{#3}\arrayrulecolor{vTableLine}\global\vheadrowtrue%
+  \begin{tabular}{|H|*{\numexpr#3-1\relax}{G|}}\expandafter\hhline\expandafter{\vhl}}%
+ {\end{tabular}\end{table}}
+\newenvironment{vtabplain}[3]{%
+  \begin{table}[htbp]\centering\vtabfont\setlength{\tabcolsep}{\vtabsep}\renewcommand{\arraystretch}{\vstretch}%
+  \caption{#1}\label{tab:#2}\vsetw{#3}\arrayrulecolor{vTableLine}\global\vheadrowtrue%
+  \begin{tabular}{|*{#3}{G|}}\expandafter\hhline\expandafter{\vhl}}%
+ {\end{tabular}\end{table}}
+
+%% ---------- Bill-of-materials table helpers (merged subteam column) ----------
+\newlength{\bomthick}
+\newcommand{\bomrule}{0.6pt}
+\newlength{\bomgh}\newlength{\bomgdy}\newlength{\bomrowh}
+\newcommand{\bomgroup}[3][0pt]{% [shift down]{rows}{name}
+  \setlength{\bomrowh}{\dimexpr\ht\@arstrutbox+\dp\@arstrutbox\relax}%
+  \setlength{\bomgh}{#2\bomrowh}%
+  \setlength{\bomgdy}{\dimexpr(\bomgh-\bomrowh)/2-#1\relax}%
+  \raisebox{\bomgdy}[0pt][0pt]{\setlength{\fboxsep}{0pt}\hspace*{-\tabcolsep}%
+    \colorbox{vTableSide}{\parbox[c][\bomgh][c]{\dimexpr\bomcolw+2\tabcolsep\relax}{\centering\bfseries\color{vHeading}#3}}\hspace*{-\tabcolsep}}}
+\newcommand{\bomcolw}{2.6cm}
+\newcommand{\rrf}{\\\noalign{\hrule height \bomthick}}
+\newcommand{\rrs}{\\\cline{2-5}}
+\newcommand{\bomitemw}{\dimexpr\linewidth-10.4cm-10\tabcolsep-4\arrayrulewidth-2\bomthick\relax}
+
+%% ---------- Boxes & code ----------
+\newtcolorbox{infobox}[1]{colback=vOrange!8,colframe=vOrange,fonttitle=\bfseries,title={#1}}
+\lstdefinestyle{fw}{language=C++,basicstyle=\ttfamily\footnotesize,frame=single,
+  breaklines=true,numbers=left,numberstyle=\tiny\color{gray},keywordstyle=\color{vHeading}\bfseries,
+  commentstyle=\color{gray}\itshape,tabsize=2}
+\lstdefinestyle{matlab}{language=Matlab,basicstyle=\ttfamily\footnotesize,frame=single,
+  breaklines=true,numbers=left,numberstyle=\tiny\color{gray},keywordstyle=\color{vHeading}\bfseries,
+  commentstyle=\color{OliveGreen}\itshape,tabsize=2}
+\lstset{style=fw}
+
+%% ---------- Team page ----------
+%  \memberbox{Name}{team/photo.jpg}{Subteam}{Contribution text}
+\newcommand{\memberbox}[4]{%
+  \begin{minipage}[t]{0.48\linewidth}
+    \begin{minipage}[t]{0.32\linewidth}\safeimg[\linewidth]{#2}\end{minipage}\hfill
+    \begin{minipage}[t]{0.64\linewidth}\raggedright
+      \textbf{\color{vHeading}#1}\\[-1pt]{\footnotesize\color{vOrange}#3}\\[3pt]{\small #4}
+    \end{minipage}
+  \end{minipage}}
+
+\endinput

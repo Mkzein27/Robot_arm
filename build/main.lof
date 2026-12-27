@@ -1,7 +1,15 @@
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Overview of the offline-to-hardware actuation pipeline.}}{1}{figure.caption.4}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Robotic arm assembly}}{3}{figure.caption.5}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Reachable workspace point cloud and writing plane slice generated with Peter Corke RVC.}}{5}{figure.caption.5}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Reachable workspace point cloud and writing plane slice generated with Peter Corke RVC.}}{4}{figure.caption.7}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Top-level Simulink model (\texttt {FINAL\_ASSM\_backup1}) showing trajectory generation, IK, verification displays, and servo logging[cite: 1].}}{7}{figure.caption.6}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Simscape Multibody subsystem showing the 5-DOF revolute chain and reference \textbf {MAIN} solids[cite: 7].}}{8}{figure.caption.7}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Top-level Simulink model (\texttt {FINAL\_ASSM\_backup1}) showing trajectory generation, IK, verification displays, and servo logging.}}{5}{figure.caption.8}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Simscape Multibody subsystem showing the 5-DOF revolute chain and reference \textbf {MAIN} solids.}}{6}{figure.caption.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Signal path from the hand to the pen.}}{8}{figure.caption.11}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Main ROS~2 nodes and the data between them.}}{8}{figure.caption.12}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Control pipeline.}}{9}{figure.caption.13}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Operator interface and RViz model.}}{9}{figure.caption.14}%
+\addvspace {10\p@ }
