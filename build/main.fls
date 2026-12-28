@@ -625,8 +625,10 @@ INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr6.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr9.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt9.tfm
+INPUT ./chapters/figures/corke_workspace.png
+INPUT ./chapters/figures/corke_workspace.png
+INPUT ./chapters/figures/corke_workspace.png
+INPUT ./chapters/figures/corke_workspace.png
 INPUT ./chapters/04_simulink_actuation.tex
 INPUT ./chapters/04_simulink_actuation.tex
 OUTPUT build/chapters/04_simulink_actuation.aux
@@ -664,6 +666,7 @@ INPUT ./chapters/figures/arm_gui.png
 INPUT ./chapters/figures/arm_gui.png
 INPUT ./chapters/figures/arm_gui.png
 INPUT ./chapters/figures/arm_gui.png
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr9.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx9.tfm
 INPUT ./chapters/figures/arm_rviz.png
 INPUT ./chapters/figures/arm_rviz.png
@@ -715,4 +718,3 @@ INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtk10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb
-INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb
