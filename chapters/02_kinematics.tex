@@ -28,11 +28,11 @@ transformation from frame $i-1$ to frame $i$ is:
         0 & 0 & 0 & 1
     \end{bmatrix}.
 \end{equation}
-\begin{vtab}{DH parameters of the manipulator (joints 4 and 5 are locked in the experiments).}{dh_params}{5}
-    \vhead Joint $i$ & $\theta_i$ (\si{\degree}) & $d_i$ (\si{\centi\meter}) & $a_i$ (\si{\centi\meter}) & $\alpha_i$ (\si{\degree}) \rr
-    1 (Waist)         & $q_1$        & 9.628  & 1.391  & 90  \rr
-    2 (Shoulder)      & $q_2 + 90$   & 0.400  & 12.000 & 0   \rr
-    3 (Elbow)         & $q_3$        & 0.550  & 0.530  & 90  \rr
-    4 (Forearm roll)  & $q_4 - 90$   & 11.525 & 0.500  & -90 \rr
-    5 (Pen holder)    & $q_5 - 90$   & -8.900 & 7.650  & 0   \rr
+\begin{vtab}{DH parameters of the manipulator (frame 0 at the waist joint; joints 4 and 5 are locked in the experiments).}{dh_params}{5}
+    \vhead Link $i$ & $\theta_i$ (\si{\radian}) & $d_i$ (\si{\centi\meter}) & $a_i$ (\si{\centi\meter}) & $\alpha_i$ (\si{\degree}) \rr
+    1 & $q_1 + 2.7992$ & $4.028$  & $1.391$  & $90$  \rr
+    2 & $q_2 + 1.5786$ & $0.400$  & $12.000$ & $0$   \rr
+    3 & $q_3 + 0.0188$ & $0.550$  & $0.530$  & $90$  \rr
+    4 & $q_4 - 1.6337$ & $11.525$ & $0.500$  & $-90$ \rr
+    5 & $q_5 - 1.5383$ & $-8.900$ & $7.650$  & $0$   \rr
 \end{vtab}
