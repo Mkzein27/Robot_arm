@@ -1,8 +1,32 @@
 \chapter{Results and Conclusion}
 \label{chap:conclusion}
-
 \section{Experimental Results}
-\todo{Summarize physical writing trials of ``MAIN'', measured tracking error, and glove-teleoperation test results.}
+
+\begin{itemize}
+    \item \textbf{MATLAB/Simulink Simulation:} The robotic arm successfully simulated the required trajectories and joint movements for writing the word \textbf{``MAIN''}.
+
+    \item \textbf{ROS 2 and MoveIt 2:} The simulated robot configurations were successfully transferred to the physical robotic arm through a custom ROS 2 node and Arduino communication after calibrating the joint angles and offsets.
+
+    \item \textbf{Physical Writing:} The robotic arm was able to reproduce the required joint movements to write the word \textbf{``MAIN''} on paper.
+
+    \item \textbf{OpenCV Gesture Control:} Hand gestures were detected using OpenCV and mapped to individual joint movements. The corresponding commands were transmitted through ROS 2 to control the physical robot.
+
+    \item \textbf{Glove Teleoperation:} The MPU6050-based glove provided another method of controlling the robotic arm through hand orientation measurements and real-time communication.
+\end{itemize}
+
 
 \section{Conclusion and Future Work}
-\todo{Summarize key achievements, hardware limitations, and proposed improvements (e.g., closed-loop joint encoders, force/contact sensing at the pen tip).}
+
+\begin{itemize}
+    \item \textbf{Conclusion:} The project successfully demonstrated the design, kinematic modeling, simulation, and physical control of a robotic arm through multiple control approaches, including MATLAB/Simulink, ROS 2 with MoveIt 2, OpenCV hand gesture recognition, and an MPU6050-based glove.
+
+    \item \textbf{Simulation-to-Hardware Integration:} The integration of simulation environments with Arduino-based servo control demonstrated the ability to transfer calculated joint configurations into real physical movements.
+
+    \item \textbf{Future Work -- Closed-Loop Control:} Add joint encoders to provide position feedback and improve the accuracy of joint movements.
+
+    \item \textbf{Future Work -- Calibration:} Improve joint calibration and offset compensation to reduce the difference between simulated and actual robot configurations.
+
+    \item \textbf{Future Work -- Safety:} Introduce collision detection and force or contact sensors at the pen tip to improve writing accuracy and prevent mechanical damage.
+
+    \item \textbf{Future Work -- Control Improvements:} Improve gesture recognition, sensor filtering, and motion planning to achieve smoother and more accurate real-time robot movements.
+\end{itemize}

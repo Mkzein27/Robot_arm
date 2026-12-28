@@ -48,7 +48,31 @@ write by hand motion using an inertial glove.
 \end{figure}
  
 \section{ROS 2 Architecture}
+
+\begin{itemize}
+    \item \textbf{Robot Simulation:} The robotic arm was modeled and simulated on Ubuntu using ROS 2. RViz2 was used to visualize the robot structure, links, and joint movements.
+
+    \item \textbf{Motion Planning with MoveIt 2:} MoveIt 2 was used to control the simulated robot by assigning specific angles to each joint and testing different configurations before executing them on the physical arm.
+
+    \item \textbf{ROS 2--Arduino Communication:} A custom ROS 2 node was developed to receive joint-angle commands from MoveIt 2 and transmit them to an Arduino through serial communication.
+
+    \item \textbf{Hardware Actuation:} The Arduino received the joint angles and converted them into servo control signals, allowing the physical robotic arm to reproduce the simulated movements.
+
+    \item \textbf{Calibration and Offset Adjustment:} Each joint was calibrated individually to determine its movement direction, angular range, and reference position. Angular offsets were calculated to compensate for differences between the simulated joint angles and the actual servo positions. Servo limits were also adjusted to prevent mechanical overtravel.
+
+    \item \textbf{Real-World Writing:} After completing the calibration process, the robot followed the joint configurations generated through MoveIt 2 to write the word \textbf{``MAIN''} on paper, demonstrating the connection between ROS 2 simulation and real-time hardware actuation.
+\end{itemize}
 \section{Teleoperation with OpenCV Architecture}
+
+\begin{itemize}
+    \item \textbf{Hand Gesture Detection:} OpenCV was used to capture and process live camera input to detect and recognize hand gestures.
+
+    \item \textbf{Gesture-to-Joint Mapping:} Specific hand gestures were assigned to control individual robot joints, allowing the operator to command joint movements through hand movements.
+
+    \item \textbf{ROS 2 Communication:} The detected gestures were converted into joint commands and transmitted through ROS 2 nodes to control the robotic arm.
+
+    \item \textbf{Real-Time Actuation:} The joint commands were sent to the Arduino, which generated the corresponding servo signals to reproduce the requested movements on the physical robot.
+\end{itemize}
 \section{Teleoperation with MPU6050 Architecture}
 \begin{figure}[H]
 \centering
