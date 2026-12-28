@@ -46,7 +46,7 @@ write by hand motion using an inertial glove.
     \label{fig:architecture}
     \vspace{-6pt}
 \end{figure}
-
+ 
 \section{ROS 2 Architecture}
 \section{Teleoperation with OpenCV Architecture}
 \section{Teleoperation with MPU6050 Architecture}
@@ -74,6 +74,5 @@ write by hand motion using an inertial glove.
 \section{Scope and Limitations}
 Joints~4 and~5 are locked, so the pen is positioned but not independently
 oriented. The servos run open-loop with no position feedback, and no collision
-checking is performed, which causes inaccuracy. The reachability analysis assumes the paper height and
-servo calibration measured on the prototype. \Cref{chap:conclusion} summarizes
+checking is performed, which causes inaccuracy. The MPU sensor drifts which causes innacuracy at low speeds. \Cref{chap:conclusion} summarizes
 the experimental findings.
