@@ -47,25 +47,33 @@ write by hand motion using an inertial glove.
     \vspace{-6pt}
 \end{figure}
 
-\begin{enumerate}
-    \item \textbf{Mechanical model} (\Cref{chap:kinematics}): a revolute
-          manipulator made of \texttt{Arm\_base}, \texttt{Arm\_Waist},
-          \texttt{Link\_1}, \texttt{Link\_2}, \texttt{Link\_3} and
-          \texttt{Pencil\_holder}, with its Denavit--Hartenberg parameters,
-          kinematics and Jacobian analysis for the three active joints.
-    \item \textbf{Simulation} (\Cref{chap:simulink}): Simulink generates the
-          quintic trajectories, solves the inverse kinematics, and logs the
-          servo angles.
-    \item \textbf{Hardware actuation} (\Cref{chap:simulink}): MATLAB streams
-          the logged angles over serial to an Arduino driving the servos.
-\end{enumerate}
 \section{ROS 2 Architecture}
 \section{Teleoperation with OpenCV Architecture}
 \section{Teleoperation with MPU6050 Architecture}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=7mm and 9mm]
+  \node (mpu) {MPU6050\\glove};
+  \node (ard) [right=of mpu] {Arduino\\angle filter};
+  \node (win) [right=of ard] {Windows\\serial bridge};
+  \node (ros) [right=of win] {ROS 2\\control};
+  \node (srv) [below=of ard] {5 servos\\and pen};
+  \node (gui) [below=of ros] {GUI\\and RViz};
+  \draw[armarrow] (mpu) -- node[above]{I\textsuperscript{2}C} (ard);
+  \draw[armarrow, <->] (ard) -- node[above]{USB} (win);
+  \draw[armarrow, <->] (win) -- node[above]{TCP} (ros);
+  \draw[armarrow] (ard) -- node[right]{PWM} (srv);
+  \draw[armarrow, <->] (ros) -- (gui);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Signal path from the hand to the pen.}
+\label{arm:fig:system}
+\end{figure}
 
 \section{Scope and Limitations}
 Joints~4 and~5 are locked, so the pen is positioned but not independently
 oriented. The servos run open-loop with no position feedback, and no collision
-checking is performed. The reachability analysis assumes the paper height and
+checking is performed, which causes inaccuracy. The reachability analysis assumes the paper height and
 servo calibration measured on the prototype. \Cref{chap:conclusion} summarizes
 the experimental findings.

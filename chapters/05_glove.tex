@@ -5,27 +5,6 @@
 \section{Overview}
 A glove carrying an MPU6050 inertial sensor controls a five-servo arm that holds a pen. The sensor measures the hand, the PC computes the motion, and an Arduino drives the servos. The software runs on ROS~2 Humble under Ubuntu 22.04 (WSL2), with a Tkinter control panel and an RViz model. \Cref{arm:fig:system} shows the signal path.
 
-\begin{figure}[htbp]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[armbox, node distance=7mm and 9mm]
-  \node (mpu) {MPU6050\\glove};
-  \node (ard) [right=of mpu] {Arduino\\angle filter};
-  \node (win) [right=of ard] {Windows\\serial bridge};
-  \node (ros) [right=of win] {ROS 2\\control};
-  \node (srv) [below=of ard] {5 servos\\and pen};
-  \node (gui) [below=of ros] {GUI\\and RViz};
-  \draw[armarrow] (mpu) -- node[above]{I\textsuperscript{2}C} (ard);
-  \draw[armarrow, <->] (ard) -- node[above]{USB} (win);
-  \draw[armarrow, <->] (win) -- node[above]{TCP} (ros);
-  \draw[armarrow] (ard) -- node[right]{PWM} (srv);
-  \draw[armarrow, <->] (ros) -- (gui);
-\end{tikzpicture}
-\end{adjustbox}
-\caption{Signal path from the hand to the pen.}
-\label{arm:fig:system}
-\end{figure}
-
 \section{Sensing and Communication}
 The MPU6050 contains an accelerometer, which senses gravity, and a gyroscope, which senses rotation rate. The accelerometer is disturbed by hand motion, while the integrated gyroscope drifts. The Arduino combines them every \SI{20}{\milli\second} with a complementary filter:
 \begin{equation}

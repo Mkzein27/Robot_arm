@@ -592,6 +592,14 @@ INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmss.fd
 INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmss.fd
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmss10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx10.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr8.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/rm-lmr5.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmmi5.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmsy5.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
 INPUT ./chapters/02_kinematics.tex
 INPUT ./chapters/02_kinematics.tex
@@ -621,7 +629,6 @@ INPUT ./chapters/03_workspace_rvc.tex
 INPUT ./chapters/03_workspace_rvc.tex
 INPUT chapters/03_workspace_rvc.tex
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtk10.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr6.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
@@ -651,14 +658,6 @@ OUTPUT build/chapters/05_glove.aux
 INPUT ./chapters/05_glove.tex
 INPUT ./chapters/05_glove.tex
 INPUT chapters/05_glove.tex
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/rm-lmr5.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmmi5.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmsy5.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/rm-lmbx5.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ts1-lmr8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ts1-lmr6.tfm
