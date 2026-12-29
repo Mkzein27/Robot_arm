@@ -21,7 +21,12 @@ The \textbf{Inverse Kinematics} block targets \texttt{Body6} on \texttt{strut11}
 \label{sec:simscape}
 Inside the CAD subsystem (\cref{fig:simscape_sub}), the \texttt{World} frame, \texttt{Transform}, and Solver Configuration ($f(x)=0$) anchor the manipulator and four solid letter markers (\textbf{M}, \textbf{A}, \textbf{I}, \textbf{N}). Five revolute joints (\texttt{Revolute4}, \texttt{Revolute1}, \texttt{Revolute}, \texttt{Revolute2}, \texttt{Revolute3}) articulate \texttt{Arm\_base\_1\_RIGID}, \texttt{Arm\_Waist\_1\_RIGID}, \texttt{Link\_1\_1\_RIGID}, \texttt{Link\_2\_1\_RIGID}, \texttt{Link\_3\_1\_RIGID}, and \texttt{Pencil\_holder\_2\_1\_RIGID} between \texttt{input4} and \texttt{output4}.
 
-\fig[\linewidth]{simscape_subsystem.png}{Simscape Multibody subsystem showing the 5-DOF revolute chain and reference \textbf{MAIN} solids.}{simscape_sub}
+\begin{figure}[htbp]
+    \centering
+    \adjincludegraphics[width=\linewidth,trim={0} {0.18\height} {0} {0.18\height},clip]{simscape_subsystem.png}
+    \caption{Simscape Multibody subsystem showing the 5-DOF revolute chain and reference \textbf{MAIN} solids.}
+    \label{fig:simscape_sub}
+\end{figure}
 
 \section{Signal Conditioning for Servo Actuation}
 \label{sec:conditioning}
@@ -42,4 +47,40 @@ The \texttt{run\_draw.m} script manages offline-to-online execution in three sta
     Servo Angle Clamp & \SI{0}{\degree} to \SI{180}{\degree} \rr
     Peak Speed Warning Limit & \SI{150}{\degree\per\second} \rr
     Start Pose & \texttt{[90, 80, 60, 90, 90]} \rr
+\end{vtab}
+
+\section{Arduino Firmware}
+The companion Arduino sketch drives joints~1 to~5 on PWM pins 3, 5, 6, 9, and
+10 at \SI{115200}{\bps}. During \texttt{setup()}, each servo is pre-loaded with
+\texttt{START = [90, 80, 60, 90, 90]} before calling \texttt{attach()},
+matching \texttt{startPose} in \texttt{run\_draw.m} and preventing sudden
+startup motion.
+
+Incoming serial bytes are parsed by \texttt{readSerialPackets()}, which
+synchronizes on the \texttt{255} header byte, collects the five joint bytes,
+and discards any frame containing a value above \SI{180}{\degree}. Valid
+targets support optional centered span scaling (\texttt{ANGLE\_SCALE}, $s_i$)
+and bias trim (\texttt{ANGLE\_BIAS}, $b_i$) around the startup pose before
+clamping to $[0^\circ, 180^\circ]$:
+\begin{equation}
+    q_{\mathrm{target},i} = \operatorname{clip}\!\left(
+        (q_{\mathrm{rx},i} - q_{\mathrm{start},i})\,s_i + q_{\mathrm{start},i} + b_i,\;
+        \SI{0}{\degree},\; \SI{180}{\degree}
+    \right).
+\end{equation}
+
+In the main loop, a non-blocking \texttt{millis()} timer executes every
+\SI{20}{\milli\second} and limits each joint's step to at most
+\SI{3.0}{\degree} per tick (\SI{150}{\degree\per\second}), writing the rounded
+angle (\texttt{lroundf}) to each servo. Key firmware parameters are summarized
+in \cref{tab:simulink_fw}.
+
+\begin{vtab}{Arduino receiver and slew-limiting parameters for the MATLAB/Simulink pipeline.}{simulink_fw}{2}
+    \vhead Parameter & Value / Configuration \rr
+    Servo Pins (\texttt{PINS})      & 3, 5, 6, 9, 10 (joints~1 to~5) \rr
+    Serial Protocol                 & \SI{115200}{\bps}; sync byte \texttt{255} + 5 bytes ($\le \SI{180}{\degree}$) \rr
+    Startup Pose (\texttt{START})   & \texttt{[90, 80, 60, 90, 90]} \rr
+    Control Tick (\texttt{TICK\_MS}) & Every \SI{20}{\milli\second} (\SI{50}{\hertz}, non-blocking \texttt{millis()}) \rr
+    Slew-Rate Limit                 & \SI{3.0}{\degree} per tick (\SI{150}{\degree\per\second} max) \rr
+    Span Scale / Bias Trim          & \texttt{ANGLE\_SCALE = 1.0}, \texttt{ANGLE\_BIAS = 0} (clamped \SIrange{0}{180}{\degree}) \rr
 \end{vtab}

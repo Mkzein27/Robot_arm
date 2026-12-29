@@ -6,24 +6,39 @@ The manipulator is modeled as a serial chain of revolute joints connecting
 \texttt{Arm\_base}, \texttt{Arm\_Waist}, \texttt{Link\_1}, \texttt{Link\_2},
 \texttt{Link\_3}, and \texttt{Pencil\_holder}. It was designed in SolidWorks to
 the target dimensions, with reference axes placed on each joint relative to its
-neighbours to extract the Denavit--Hartenberg (DH) parameters accurately.
-The arm has five revolute joints. For the experiments, joints~4 and~5 are
-locked at fixed angles, so \texttt{Link\_2}, \texttt{Link\_3}, and
+neighbors to extract the Denavit--Hartenberg (DH) parameters accurately.
+The arm has five revolute joints. For the writing experiments, joints~4 and~5
+are locked at fixed angles, so \texttt{Link\_2}, \texttt{Link\_3}, and
 \texttt{Pencil\_holder} move as one rigid body and the arm operates as a
-3-DOF manipulator that positions the pen. \Cref{fig:robot_arm} shows the
-assembled physical manipulator holding the writing pen.
+3-DOF manipulator that positions the pen. \Cref{fig:robot_arm} shows both the
+SolidWorks CAD model with reference axes and the assembled physical manipulator
+holding the writing pen.
 
-\fig[0.6\linewidth]{robot_assembly.png}{Robotic arm assembly}{robot_arm}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.55\linewidth}
+  \centering
+  \includegraphics[height=6.2cm,keepaspectratio]{robot_assembly.png}
+  \caption{SolidWorks CAD assembly with joint axes.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.42\linewidth}
+  \centering
+  \includegraphics[height=6.2cm,keepaspectratio]{robot_arm.jpg}
+  \caption{Assembled physical arm holding the pen.}
+\end{subfigure}
+\caption{CAD model and physical prototype of the robotic arm.}
+\label{fig:robot_arm}
+\end{figure}
 
 \section{Denavit--Hartenberg (DH) Parameters}
-Assigning frame $i$ to active joint $i \in \{1,2,3\}$ with joint angles $q_i$,
-link offsets $d_i$, link lengths $a_i$, and twists $\alpha_i$, the standard DH
-transformation from frame $i-1$ to frame $i$ is:
+Assigning frame $i$ to joint $i \in \{1,\dots,5\}$ with joint angle
+$\theta_i(q_i)$, link offset $d_i$, link length $a_i$, and twist $\alpha_i$,
+the standard DH transformation from frame $i-1$ to frame $i$ is:
 \begin{equation}
     \Tmat{i-1}{i}(q_i) =
     \begin{bmatrix}
-        \cos q_i & -\sin q_i \cos\alpha_i & \sin q_i \sin\alpha_i & a_i \cos q_i \\
-        \sin q_i & \cos q_i \cos\alpha_i & -\cos q_i \sin\alpha_i & a_i \sin q_i \\
+        \cos \theta_i & -\sin \theta_i \cos\alpha_i & \sin \theta_i \sin\alpha_i & a_i \cos \theta_i \\
+        \sin \theta_i & \cos \theta_i \cos\alpha_i & -\cos \theta_i \sin\alpha_i & a_i \sin \theta_i \\
         0 & \sin\alpha_i & \cos\alpha_i & d_i \\
         0 & 0 & 0 & 1
     \end{bmatrix}.
@@ -36,3 +51,49 @@ transformation from frame $i-1$ to frame $i$ is:
     4 & $q_4 - 1.6337$ & $11.525$ & $0.500$  & $-90$ \rr
     5 & $q_5 - 1.5383$ & $-8.900$ & $7.650$  & $0$   \rr
 \end{vtab}
+
+\section{Forward Kinematics and Homogeneous Transformations}
+With joints~4 and~5 held at constant angles $(\bar{q}_4,\bar{q}_5)$, their
+transforms combine into a constant wrist-to-tip matrix
+$\Tmat{3}{\text{tip}} = \Tmat{3}{4}(\bar{q}_4)\,\Tmat{4}{5}(\bar{q}_5)$. For
+the active joint vector $\qvec = [q_1,\, q_2,\, q_3]^\top$, the overall forward
+kinematics from the base frame to the pencil tip is:
+\begin{equation}
+    \Tmat{0}{\text{tip}}(\qvec) = \Tmat{0}{1}(q_1)\,\Tmat{1}{2}(q_2)\,\Tmat{2}{3}(q_3)\,\Tmat{3}{\text{tip}} =
+    \begin{bmatrix}
+        \mathbf{R}(\qvec) & \mathbf{p}(\qvec) \\
+        \mathbf{0}_{1\times 3} & 1
+    \end{bmatrix},
+\end{equation}
+where $\mathbf{p}(\qvec) \in \mathbb{R}^3$ is the pencil-tip position and
+$\mathbf{R}(\qvec) \in SO(3)$ is the resulting pen orientation.
+
+\section{Inverse Kinematics Formulation}
+Because the three active joints position the pen tip in $\mathbb{R}^3$ while
+joints~4 and~5 are fixed, inverse kinematics (IK) is formulated as a bounded
+weighted pose-error minimization:
+\begin{equation}
+    \qvec^* = \arg\min_{\qvec \in [\qvec_{\min},\qvec_{\max}]}
+    \left\| \mathbf{W}\,\mathbf{e}\!\left(\Tmat{0}{\text{tip}}(\qvec),\, \mathbf{T}_{\text{des}}\right) \right\|_2^2,
+\end{equation}
+where $\mathbf{W} \in \mathbb{R}^{6\times 6}$ weights position tracking (with
+relaxed orientation weights due to the locked wrist) and the previous solution
+seeds the solver to preserve branch continuity across adjacent
+\textbf{``MAIN''} strokes.
+
+\section{Jacobian Analysis and Singularities}
+The geometric Jacobian $\Jmat(\qvec) \in \mathbb{R}^{6\times 3}$ for the three
+active joints maps joint rates $\dot{\qvec} \in \mathbb{R}^3$ to spatial twist
+$\mathbf{v} = [\mathbf{v}_p^\top,\; \boldsymbol{\omega}^\top]^\top$:
+\begin{equation}
+    \mathbf{v} = \Jmat(\qvec)\,\dot{\qvec}, \qquad
+    \Jmat(\qvec) =
+    \begin{bmatrix}
+        \Jmat_v(\qvec) \\
+        \Jmat_\omega(\qvec)
+    \end{bmatrix}.
+\end{equation}
+Rank deficiency in the translational Jacobian
+$\Jmat_v(\qvec) \in \mathbb{R}^{3\times 3}$ (such as full arm extension, elbow
+lock, or waist-aligned vertical reach) indicates kinematic singularities where
+desired Cartesian pen velocity requires excessive joint speeds.

@@ -37,7 +37,7 @@ The work is divided into ROS~2 nodes that exchange messages on topics (\cref{arm
 The panel is built with Tkinter. Tkinter runs in the main thread and ROS in a background thread, joined by a thread-safe queue. Each button publishes the same text command that could be typed in the console.
 
 \section{Control}
-\Cref{arm:fig:control} summarises one control step, which runs for each glove message.
+\Cref{arm:fig:control} summarizes one control step, which runs for each glove message.
 
 \begin{figure}[htbp]
 \centering
@@ -71,14 +71,14 @@ p = p_{\mathrm{center}} + d\,(q - q_{\mathrm{off}})\,k,
 \end{equation}
 with direction $d=\pm1$ and default gain $k = \SI{591}{\micro\second\per\radian}$. Pulses are limited to \SIrange{600}{2350}{\micro\second} and change by at most \SI{12}{\micro\second} per \SI{20}{\milli\second}.
 
-\section{Operator Interface and Visualisation}
+\section{Operator Interface and Visualization}
 The panel in \cref{fig:arm_screens} arms the arm, selects the mode, calibrates it and shows live data. RViz draws the commanded pose from the robot description file.
 
-\figtwo{arm_gui.png}{Control panel in PEN mode while re-zeroing.}{arm_rviz.png}{RViz visualisation of the commanded pose.}{Operator interface and RViz model.}{arm_screens}
+\figtwo{arm_gui.png}{Control panel in PEN mode while re-zeroing.}{arm_rviz.png}{RViz visualization of the commanded pose.}{Operator interface and RViz model.}{arm_screens}
 
 \section{Safety and Limitations}
 \begin{infobox}{Safety Interlocks}
 No pulses reach the servos before arming, and speed is limited on both the PC and the Arduino. If the PC stops sending, the Arduino holds the last commanded pose.
 \end{infobox}
 
-The servos return no position feedback, so the screen and RViz show commanded rather than measured angles. The paper height depends on calibration because there is no contact sensor, and servo play or sag can affect it. The software was checked with automated tests using a simulated Arduino. Elbow response and pen contact still need to be verified on the physical arm.
+The servos return no position feedback, so the screen and RViz show commanded rather than measured angles. The paper height depends on calibration because there is no contact sensor, and servo play or sag can affect tracking accuracy. Automated tests with a simulated Arduino validated the control pipeline prior to hardware trials.

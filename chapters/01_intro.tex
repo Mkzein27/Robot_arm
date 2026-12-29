@@ -7,10 +7,11 @@ hardware actuation of a serial robotic arm that writes the word
 \textbf{``MAIN''}, formed from the first letters of the team members' names.
 The arm was designed with five revolute joints. To reduce complexity, joints~4
 and~5 were locked at fixed angles for the experiments, so the arm operates as a
-3-degree-of-freedom (3-DOF) manipulator that positions the pen. The motion is
-designed and simulated offline, and the resulting joint trajectories are
-replayed on a servo-driven prototype. A second operating mode lets an operator
-write by hand motion using an inertial glove.
+3-degree-of-freedom (3-DOF) manipulator that positions the pen. Motion
+trajectories are designed and verified offline in MATLAB/Simulink and
+ROS~2/MoveIt~2, then replayed on a servo-driven prototype. Two additional
+teleoperation modes let an operator command the arm in real time using either
+OpenCV hand-gesture recognition or an MPU6050 inertial glove.
 
 \section{Objectives}
 \begin{enumerate}
@@ -20,60 +21,103 @@ write by hand motion using an inertial glove.
     \item Generate quintic-polynomial trajectories that stop at every waypoint
           and lift the pen between letters, and report the resulting pen tilt
           across the writing area.
-    \item Execute these trajectories on the physical arm with joint speeds
-          below \SI{150}{\degree\per\second}.
-    \item Provide a real-time teleoperation mode using an MPU6050 inertial glove.
+    \item Execute the simulated trajectories from MATLAB/Simulink and
+          ROS~2/MoveIt~2 on the physical arm with joint speeds below
+          \SI{150}{\degree\per\second}.
+    \item Provide real-time teleoperation modes using OpenCV hand-gesture
+          detection and an MPU6050 inertial glove.
 \end{enumerate}
 
 \section{Simulink / MATLAB System Architecture}
-\begin{figure}[htbp]
-    \centering
-    \vspace{-4pt}
-    \begin{adjustbox}{max width=\linewidth}
-    \begin{tikzpicture}[armbox, node distance=4.5mm]
-      \node (cad) {SolidWorks\\CAD};
-      \node (sim) [right=of cad] {Simscape\\Multibody};
-      \node (ik)  [right=of sim] {IK \& Quintic\\Trajectory};
-      \node (log) [right=of ik]  {Logged\\Angles};
-      \node (mat) [right=of log] {MATLAB\\Streamer};
-      \node (ard) [right=of mat] {Arduino\\Controller};
-      \node (srv) [right=of ard] {Physical\\Servos};
-      \foreach \x/\y in {cad/sim, sim/ik, ik/log, log/mat, mat/ard, ard/srv}
-        \draw[->] (\x) -- (\y);
-    \end{tikzpicture}
-    \end{adjustbox}
-    \caption{Overview of the offline-to-hardware actuation pipeline.}
-    \label{fig:architecture}
-    \vspace{-6pt}
+Offline CAD-driven trajectory generation and deterministic serial replay are
+detailed in \cref{chap:simulink} and summarized in \cref{fig:architecture}.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=9mm]
+  \node (cad) {SolidWorks\\CAD};
+  \node (sim) [right=of cad] {Simscape\\Multibody};
+  \node (ik)  [right=of sim] {IK \& Quintic\\Trajectory};
+  \node (log) [right=of ik]  {Logged\\Angles};
+  \node (mat) [right=of log] {MATLAB\\Streamer};
+  \node (ard) [right=of mat] {Arduino\\Controller};
+  \node (srv) [right=of ard] {Physical\\Servos};
+  \draw[armarrow] (cad) -- (sim);
+  \draw[armarrow] (sim) -- (ik);
+  \draw[armarrow] (ik)  -- (log);
+  \draw[armarrow] (log) -- (mat);
+  \draw[armarrow] (mat) -- node[above]{USB} (ard);
+  \draw[armarrow] (ard) -- node[above]{PWM} (srv);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Offline-to-hardware MATLAB/Simulink actuation pipeline.}
+\label{fig:architecture}
 \end{figure}
- 
-\section{ROS 2 Architecture}
 
-\begin{itemize}
-    \item \textbf{Robot Simulation:} The robotic arm was modeled and simulated on Ubuntu using ROS 2. RViz2 was used to visualize the robot structure, links, and joint movements.
+\section{ROS~2 Architecture}
+MoveIt~2's demo launch provides the URDF model, RViz2 visualization, and
+\texttt{ros2\_control} mock controllers, while \texttt{main.py} generates the
+\textbf{``MAIN''} trajectory and \texttt{servo\_bridge.py} mirrors joint states
+to the Arduino (\cref{fig:arch_ros2}; detailed in \cref{chap:ros_moveit}).
 
-    \item \textbf{Motion Planning with MoveIt 2:} MoveIt 2 was used to control the simulated robot by assigning specific angles to each joint and testing different configurations before executing them on the physical arm.
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=12mm and 30mm]
+  \node (u) {URDF};
+  \node (p) [right=of u] {\texttt{main.py}\\path + IK};
+  \node (c) [right=of p] {\texttt{arm\_controller}\\mock hardware};
+  \node (j) [right=of c] {\texttt{joint\_state\_}\\\texttt{broadcaster}};
+  \node (r) [below=of j] {RViz2};
+  \node (b) [below=of c] {\texttt{servo\_bridge.py}};
+  \node (a) [below=of p] {Arduino\\\texttt{servo\_receiver.ino}};
+  \node (s) [below=of u] {5 servos};
 
-    \item \textbf{ROS 2--Arduino Communication:} A custom ROS 2 node was developed to receive joint-angle commands from MoveIt 2 and transmit them to an Arduino through serial communication.
+  \draw[armarrow] (u) -- node[above]{\texttt{/robot\_description}} (p);
+  \draw[armarrow] (p) -- node[above]{trajectory} (c);
+  \draw[armarrow] (c) -- (j);
+  \draw[armarrow, dashed] (j) -- (r);
+  \draw[armarrow] (j.south west) |- node[pos=0.75, above]{\texttt{/joint\_states}} (b.east);
+  \draw[armarrow] (b) -- node[above]{USB serial} node[below]{\SI{115200}{\bps}} (a);
+  \draw[armarrow] (a) -- node[above]{PWM} (s);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{ROS~2 trajectory generation, simulated \texttt{ros2\_control}, and hardware actuation pipeline.}
+\label{fig:arch_ros2}
+\end{figure}
 
-    \item \textbf{Hardware Actuation:} The Arduino received the joint angles and converted them into servo control signals, allowing the physical robotic arm to reproduce the simulated movements.
-
-    \item \textbf{Calibration and Offset Adjustment:} Each joint was calibrated individually to determine its movement direction, angular range, and reference position. Angular offsets were calculated to compensate for differences between the simulated joint angles and the actual servo positions. Servo limits were also adjusted to prevent mechanical overtravel.
-
-    \item \textbf{Real-World Writing:} After completing the calibration process, the robot followed the joint configurations generated through MoveIt 2 to write the word \textbf{``MAIN''} on paper, demonstrating the connection between ROS 2 simulation and real-time hardware actuation.
-\end{itemize}
 \section{Teleoperation with OpenCV Architecture}
+Vision-based hand-gesture control maps live camera detections into ROS~2 joint
+commands for real-time actuation (\cref{fig:arch_opencv}; detailed in
+\cref{chap:opencv}).
 
-\begin{itemize}
-    \item \textbf{Hand Gesture Detection:} OpenCV was used to capture and process live camera input to detect and recognize hand gestures.
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=11mm]
+  \node (cam) {Live Camera\\Input};
+  \node (cv)  [right=of cam] {OpenCV Gesture\\Detection};
+  \node (map) [right=of cv]  {Gesture-to-Joint\\Mapping};
+  \node (ros) [right=of map] {ROS~2 Control\\Nodes};
+  \node (ard) [right=of ros] {Arduino\\Controller};
+  \node (srv) [right=of ard] {Physical\\Servos};
+  \draw[armarrow] (cam) -- (cv);
+  \draw[armarrow] (cv)  -- (map);
+  \draw[armarrow] (map) -- node[above]{Topics} (ros);
+  \draw[armarrow] (ros) -- node[above]{USB} (ard);
+  \draw[armarrow] (ard) -- node[above]{PWM} (srv);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{OpenCV hand-gesture detection and ROS~2 teleoperation pipeline.}
+\label{fig:arch_opencv}
+\end{figure}
 
-    \item \textbf{Gesture-to-Joint Mapping:} Specific hand gestures were assigned to control individual robot joints, allowing the operator to command joint movements through hand movements.
-
-    \item \textbf{ROS 2 Communication:} The detected gestures were converted into joint commands and transmitted through ROS 2 nodes to control the robotic arm.
-
-    \item \textbf{Real-Time Actuation:} The joint commands were sent to the Arduino, which generated the corresponding servo signals to reproduce the requested movements on the physical robot.
-\end{itemize}
 \section{Teleoperation with MPU6050 Architecture}
+Inertial glove control estimates hand roll and pitch on the Arduino and
+streams orientation updates to ROS~2 (\cref{arm:fig:system}; detailed in
+\cref{chap:glove}).
+
 \begin{figure}[H]
 \centering
 \begin{adjustbox}{max width=\linewidth}
@@ -81,7 +125,7 @@ write by hand motion using an inertial glove.
   \node (mpu) {MPU6050\\glove};
   \node (ard) [right=of mpu] {Arduino\\angle filter};
   \node (win) [right=of ard] {Windows\\serial bridge};
-  \node (ros) [right=of win] {ROS 2\\control};
+  \node (ros) [right=of win] {ROS~2\\control};
   \node (srv) [below=of ard] {5 servos\\and pen};
   \node (gui) [below=of ros] {GUI\\and RViz};
   \draw[armarrow] (mpu) -- node[above]{I\textsuperscript{2}C} (ard);
@@ -98,5 +142,6 @@ write by hand motion using an inertial glove.
 \section{Scope and Limitations}
 Joints~4 and~5 are locked, so the pen is positioned but not independently
 oriented. The servos run open-loop with no position feedback, and no collision
-checking is performed, which causes inaccuracy. The MPU sensor drifts which causes innacuracy at low speeds. \Cref{chap:conclusion} summarizes
-the experimental findings.
+checking is performed, which causes inaccuracy. The MPU6050 sensor drifts,
+which degrades accuracy during slow movements. \Cref{chap:conclusion}
+summarizes the experimental findings.

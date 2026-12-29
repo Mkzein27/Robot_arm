@@ -1,8 +1,19 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces DH parameters of the manipulator (frame 0 at the waist joint; joints 4 and 5 are locked in the experiments).}}{2}{table.caption.7}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces DH parameters of the manipulator (frame 0 at the waist joint; joints 4 and 5 are locked in the experiments).}}{3}{table.caption.10}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Hardware streaming and safety parameters in \texttt {run\_draw.m}.}}{6}{table.caption.11}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Hardware streaming and safety parameters in \texttt {run\_draw.m}.}}{7}{table.caption.14}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Arduino receiver and slew-limiting parameters for the MATLAB/Simulink pipeline.}}{8}{table.caption.15}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces ROS~2 workspace packages, nodes, and firmware files.}}{9}{table.caption.17}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Robot model, planning groups, and \texttt {ros2\_control} settings in MoveIt~2.}}{9}{table.caption.18}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Trajectory generation and numerical IK parameters in \texttt {main.py}.}}{10}{table.caption.19}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Default parameters of the \texttt {servo\_bridge.py} node.}}{10}{table.caption.20}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Calibrated servo mapping parameters loaded from \texttt {calib.yaml}.}}{11}{table.caption.21}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Timing and motion parameters in \texttt {servo\_receiver.ino}.}}{11}{table.caption.22}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Serial command protocol implemented in \texttt {servo\_receiver.ino}.}}{11}{table.caption.23}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Mapping between detected OpenCV hand gestures and controlled servos.}}{13}{table.caption.24}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

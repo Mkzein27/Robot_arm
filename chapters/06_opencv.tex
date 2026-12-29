@@ -1,0 +1,36 @@
+\chapter{OpenCV Hand-Gesture Teleoperation}
+\label{chap:opencv}
+
+\section{Overview}
+To provide a contactless real-time teleoperation mode without wearable sensors,
+an OpenCV computer-vision pipeline captures live camera frames, detects
+finger-to-thumb pinch gestures, and converts them into joint commands
+transmitted through ROS~2 to the Arduino servo controller (see
+\cref{fig:arch_opencv}).
+
+\section{Gesture-to-Servo Mapping}
+Four distinct finger-to-thumb pinch gestures allow the operator to individually
+command Servos~1 through~4 in real time, as summarized in
+\cref{tab:opencv_gestures}.
+
+\begin{vtab}{Mapping between detected OpenCV hand gestures and controlled servos.}{opencv_gestures}{3}
+    \vhead Detected Gesture & Controlled Servo & Joint / Role \rr
+    Index (pointer) finger and thumb pinch & Servo~1 & Base / Waist \rr
+    Middle finger and thumb pinch          & Servo~2 & Shoulder \rr
+    Ring finger and thumb pinch            & Servo~3 & Elbow \rr
+    Pinky finger and thumb pinch           & Servo~4 & Wrist \rr
+\end{vtab}
+
+\section{Live Detection and ROS~2 Integration}
+Recognized pinch states are published as joint commands over ROS~2 topics and
+forwarded over USB serial to the Arduino, which generates the corresponding PWM
+signals to drive the physical servos (\cref{fig:opencv_gestures}).
+
+\fig[0.3\linewidth]{opencv_gestures.png}{OpenCV live hand-gesture detection window commanding joint motion over ROS~2.}{opencv_gestures}
+
+\section{Limitations}
+\begin{infobox}{Vision Teleoperation Considerations}
+Gesture detection accuracy depends on ambient lighting, hand orientation, and
+camera framing. Because the servos operate open-loop without encoder feedback,
+commanded angles are not verified physically against the camera input.
+\end{infobox}

@@ -1,0 +1,216 @@
+\chapter{ROS~2 Implementation}
+\label{chap:ros_moveit}
+
+\section{Overview}
+The ROS~2 pipeline takes the arm from its URDF model to physical writing.
+MoveIt~2's demo launch provides the robot model, RViz2 visualization, and
+\texttt{ros2\_control} controllers. A custom script (\texttt{main.py}) plans
+the word \textbf{``MAIN''}, and a serial bridge node (\texttt{servo\_bridge.py})
+forwards the simulated joint states to an Arduino driving the physical servos
+(\cref{fig:ros2_pipeline}).
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[armbox, node distance=12mm and 30mm]
+  \node (u) {URDF};
+  \node (p) [right=of u] {\texttt{main.py}\\path + IK};
+  \node (c) [right=of p] {\texttt{arm\_controller}\\mock hardware};
+  \node (j) [right=of c] {\texttt{joint\_state\_}\\\texttt{broadcaster}};
+  \node (r) [below=of j] {RViz2};
+  \node (b) [below=of c] {\texttt{servo\_bridge.py}};
+  \node (a) [below=of p] {Arduino\\\texttt{servo\_receiver.ino}};
+  \node (s) [below=of u] {5 servos};
+
+  \draw[armarrow] (u) -- node[above]{\texttt{/robot\_description}} (p);
+  \draw[armarrow] (p) -- node[above]{\texttt{/arm\_controller/}} node[below]{\texttt{joint\_trajectory}} (c);
+  \draw[armarrow] (c) -- (j);
+  \draw[armarrow, dashed] (j) -- node[right]{\texttt{/joint\_states}} (r);
+  \draw[armarrow] (j.south west) |- node[pos=0.75, above]{\texttt{/joint\_states}} (b.east);
+  \draw[armarrow] (b) -- node[above]{USB serial} node[below]{\SI{115200}{\bps}} (a);
+  \draw[armarrow] (a) -- node[above]{PWM} (s);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{ROS~2 software and hardware pipeline from URDF description to physical servo actuation.}
+\label{fig:ros2_pipeline}
+\end{figure}
+
+\section{Packages and Files}
+The workspace is organized into two ROS~2 packages, two standalone Python
+nodes, and the Arduino receiver sketch summarized in \cref{tab:ros2_files}.
+
+\begin{vtab}{ROS~2 workspace packages, nodes, and firmware files.}{ros2_files}{2}
+    \vhead Component & Role \rr
+    \texttt{pen\_holding\_robot} & Robot description: URDF and STL meshes \rr
+    \texttt{moveit}              & MoveIt~2 configuration and \texttt{demo.launch.py} \rr
+    \texttt{main.py}             & Node \texttt{letter\_writer}: generates the letter path and solves inverse kinematics (IK) \rr
+    \texttt{servo\_bridge.py}    & Node \texttt{servo\_bridge}: converts joint states to servo angles \rr
+    \texttt{servo\_receiver.ino} & Arduino firmware driving the servos \rr
+\end{vtab}
+
+\section{Robot Model and MoveIt~2 Configuration}
+\Cref{tab:ros2_moveit_cfg} lists the MoveIt~2 and \texttt{ros2\_control}
+configuration used to host the manipulator model and controllers. The
+\texttt{ros2\_control} hardware interface is simulated using
+\texttt{mock\_components/GenericSystem}; the physical arm mirrors the simulated
+joint states through the serial bridge.
+
+\begin{vtab}{Robot model, planning groups, and \texttt{ros2\_control} settings in MoveIt~2.}{ros2_moveit_cfg}{2}
+    \vhead Item & Configuration \rr
+    Planning group \texttt{arm}      & \texttt{joint0} to \texttt{joint3} \rr
+    Group \texttt{gripper}           & \texttt{joint4} and the pen link \texttt{tip} \rr
+    Joint limits (\texttt{joint0}--\texttt{joint3}) & $\pm\SI{1.57}{\radian}$ \rr
+    Controllers                      & \texttt{arm\_controller}, \texttt{gripper\_controller} (joint trajectory), \texttt{joint\_state\_broadcaster} \rr
+    Controller update rate           & \SI{100}{\hertz} \rr
+    Hardware interface               & \texttt{mock\_components/GenericSystem} \rr
+    MoveIt kinematics solver         & KDL \rr
+    Named poses                      & \texttt{home}, \texttt{write\_start} \rr
+\end{vtab}
+
+\section{Writing Trajectory}
+The \texttt{main.py} node (\texttt{letter\_writer}) does not rely on the
+MoveIt~2 planner or the KDL solver. Instead, it constructs a Cartesian writing
+path for \textbf{``MAIN''}, solves its own numerical inverse kinematics using
+damped least squares for both pen-tip position and pen orientation, and
+publishes a single \texttt{JointTrajectory} message directly to
+\texttt{arm\_controller}. \Cref{tab:ros2_traj} summarizes the path and solver
+parameters.
+
+\begin{vtab}{Trajectory generation and numerical IK parameters in \texttt{main.py}.}{ros2_traj}{2}
+    \vhead Parameter & Value \rr
+    Word size                   & \SI{122}{\milli\meter} $\times$ \SI{40}{\milli\meter} \rr
+    Writing plane (\texttt{Z\_PAPER}) & $z = \SI{-0.025}{\meter}$ (\texttt{base\_link} frame) \rr
+    Word position               & $x = \SI{-0.240}{\meter}$ (bottom edge), centered on $y = 0$ \rr
+    Pen-up height               & \SI{8}{\milli\meter} \rr
+    Pen speed                   & \SI{20}{\milli\meter\per\second} \rr
+    Point spacing               & $\le \SI{2}{\milli\meter}$ \rr
+    Maximum allowed pen tilt    & \SI{50}{\degree} \rr
+    Position tolerance          & \SI{0.3}{\milli\meter} \rr
+    Time to reach first point   & \SI{6}{\second} \rr
+\end{vtab}
+
+The parameter \texttt{Z\_PAPER} acts as a calibration offset: because the real
+pencil's height differs from the URDF model, the writing plane is placed
+\SI{25}{\milli\meter} below the \texttt{base\_link} origin to compensate.
+With these values, running the planner offline on the URDF yields 296
+trajectory points, a total writing time of about \SI{34}{\second}, and a
+maximum pen tilt of about \SI{32}{\degree}. An optional search for the word
+distance that minimizes pen tilt (\texttt{AUTO\_PLACE}) is disabled by default.
+
+As a safety check before execution, the script sends nothing if any point is
+unreachable within the \SI{50}{\degree} tilt limit, or if any joint would jump
+by more than \SI{0.3}{\radian} between consecutive points. Joint
+\texttt{joint4} stays at \SI{0}{\radian} because rotating it swings the pen
+about an offset axis.
+
+\section{Serial Bridge}
+The \texttt{servo\_bridge.py} node subscribes to \texttt{/joint\_states} and
+converts each joint angle $q$ (in radians) into a bounded physical servo angle
+in degrees:
+\begin{equation}
+    \theta_{\mathrm{servo}} = \operatorname{clamp}\!\left(
+        \theta_{\mathrm{offset}} + d \cdot s \cdot \frac{180}{\pi}\,q,\;
+        \theta_{\min},\; \theta_{\max}
+    \right), \qquad d = \pm 1,
+    \label{eq:ros2_servo_map}
+\end{equation}
+where $s$ is the scale factor (commanded servo degrees per degree of actual
+joint rotation). The node pauses \SI{2}{\second} after opening the serial port
+while the Arduino resets, logs Arduino replies, and stops sending if
+\texttt{/joint\_states} becomes stale. Default parameters are listed in
+\cref{tab:ros2_bridge}.
+
+\begin{vtab}{Default parameters of the \texttt{servo\_bridge.py} node.}{ros2_bridge}{2}
+    \vhead Parameter & Default \rr
+    Sampling rate              & \SI{50}{\hertz} \rr
+    Sending rate               & \SI{50}{\hertz} \rr
+    Moving-average length      & 1 (off) \rr
+    Deadband                   & \SI{0}{\degree} (unchanged pose resent every \SI{1}{\second}) \rr
+    Stale-data timeout         & \SI{0.5}{\second} \rr
+    Offset / direction / scale & \SI{90}{\degree} / $+1$ / $1.0$ per joint, set during calibration \rr
+    Servo limits               & \SI{0}{\degree} to \SI{180}{\degree} \rr
+    Packet format              & \texttt{S a0 a1 a2 a3 a4\textbackslash n} (degrees) \rr
+\end{vtab}
+
+\subsection{Servo Calibration}
+Calibration was performed in two steps:
+\begin{enumerate}
+    \item The starting position of the physical arm was adjusted to match the reference pose.
+    \item Each joint was commanded to \SI{90}{\degree} and its actual physical rotation was observed to determine the direction sign and scale factor.
+\end{enumerate}
+
+The calibrated parameters are stored in \texttt{calib.yaml} and summarized in
+\cref{tab:ros2_calib}; any parameters omitted from the file keep their
+defaults.
+
+\begin{lstlisting}[style=shell]
+servo_bridge:
+  ros__parameters:
+    port: /dev/ttyACM0
+    # order: joint0 .. joint4
+    offset_deg: [90.0, 80.0, 60.0, 90.0, 90.0]
+    direction:  [1.0, -1.0, 1.0, 1.0, 1.0]
+    scale:      [1.0, 0.889, 1.0, 1.0, 1.0]
+\end{lstlisting}
+
+\begin{vtab}{Calibrated servo mapping parameters loaded from \texttt{calib.yaml}.}{ros2_calib}{4}
+    \vhead Joint & Offset & Direction ($d$) & Scale ($s$) \rr
+    \texttt{joint0} & \SI{90}{\degree} & $+1$ & $1.0$   \rr
+    \texttt{joint1} & \SI{80}{\degree} & $-1$ & $0.889$ \rr
+    \texttt{joint2} & \SI{60}{\degree} & $+1$ & $1.0$   \rr
+    \texttt{joint3} & \SI{90}{\degree} & $+1$ & $1.0$   \rr
+    \texttt{joint4} & \SI{90}{\degree} & $+1$ & $1.0$   \rr
+\end{vtab}
+
+\section{Arduino Firmware}
+The sketch \texttt{servo\_receiver.ino} drives all five servos (\texttt{joint0}
+to \texttt{joint4}) on Arduino PWM pins 3, 5, 6, 9, and 10, communicates at
+\SI{115200}{\bps}, and prints \texttt{READY servo\_receiver} at startup.
+Firmware timing limits and supported serial commands are summarized in
+\cref{tab:ros2_fw_params} and \cref{tab:ros2_fw_cmds}.
+
+\begin{vtab}{Timing and motion parameters in \texttt{servo\_receiver.ino}.}{ros2_fw_params}{2}
+    \vhead Parameter & Value \rr
+    Soft limits  & \SI{0}{\degree} to \SI{180}{\degree} per servo \rr
+    Pulse range  & \SIrange{544}{2400}{\micro\second} \rr
+    Motion update & Every \SI{20}{\milli\second} \rr
+    Maximum step & \SI{1.5}{\degree} per update (\SI{75}{\degree\per\second}) \rr
+\end{vtab}
+
+\begin{vtab}{Serial command protocol implemented in \texttt{servo\_receiver.ino}.}{ros2_fw_cmds}{3}
+    \vhead Command & Action & Reply \rr
+    \texttt{S a0 a1 a2 a3 a4} & Sets target angles clipped to soft limits & \texttt{OK attached} on first attach; \texttt{ERR parse} on invalid values \rr
+    \texttt{D}                & Detaches servos (servos go limp)          & \texttt{OK disabled} \rr
+    \texttt{?}                & Requests current commanded angles         & \texttt{S} followed by the five angles \rr
+\end{vtab}
+
+\textbf{Power Supply:} The five servos are powered from a dedicated
+\SIrange{5}{6}{\volt} supply rated for several amperes, with its ground tied to
+the Arduino ground.
+
+\section{Running the System}
+Build and source the ROS~2 workspace once:
+\begin{lstlisting}[style=shell]
+colcon build
+source install/setup.bash
+\end{lstlisting}
+
+Then open a separate, sourced terminal for each command in the following order:
+\begin{lstlisting}[style=shell]
+ros2 launch moveit demo.launch.py
+python3 servo_bridge.py --ros-args --params-file calib.yaml
+python3 main.py
+\end{lstlisting}
+
+For a dry run without physical hardware connected, append
+\texttt{-p dry\_run:=true} to the \texttt{servo\_bridge.py} command.
+
+\section{Limitations}
+\begin{infobox}{Hardware and Calibration Limitations}
+\begin{itemize}
+    \item The servos provide no position feedback, so RViz2 displays the simulated pose rather than the measured hardware pose.
+    \item The first \texttt{S} command after startup or after \texttt{D} moves the servos directly to the target without speed limiting; the physical arm should start near that pose.
+    \item The pen-tip location is assumed to coincide with the origin of the \texttt{tip} frame and should be verified on hardware.
+    \item Paper height has no contact sensing and depends on calibration; \texttt{Z\_PAPER} must be readjusted whenever the pencil or its mounting changes.
+\end{itemize}
+\end{infobox}

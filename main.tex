@@ -1,8 +1,7 @@
 \documentclass[11pt,a4paper]{report}
 
-% Use [final] to hide \todo{} and \owner{} draft notes before submission:
-% \usepackage[final]{preamble/robotlib}
-\usepackage{preamble/robotlib}
+% Final submission mode (hides \todo{} and \owner{} draft notes):
+\usepackage[final]{preamble/robotlib}
 
 \hypersetup{
   pdftitle={Design, Kinematic Modeling, Simulation, and Real-Time Actuation of a 3-DOF Robotic Arm for Autonomous and Teleoperated Writing},
@@ -46,8 +45,8 @@
       Autonomous and Teleoperated Writing\par}
     \vspace{5mm}
     {\large\color{vSubHeading}
-      Writing ``MAIN'' with MATLAB/Simulink\\
-      and Glove Control with ROS~2\par}
+      Autonomous Writing of ``MAIN'' with MATLAB/Simulink \& ROS~2,\\
+      and Real-Time Teleoperation via OpenCV \& MPU6050 Glove\par}
     \vspace{7mm}
   }%
 }\par
@@ -57,7 +56,7 @@
 \vfill
 
 % Team table styled consistently with report tables (vTableHead / vTableSide / vTableLine)
-{\vtabfont\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1.3}\arrayrulecolor{vTableLine}%
+{\vtabfont\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1.28}\arrayrulecolor{vTableLine}%
 \begin{tabular}{|>{\raggedright\arraybackslash}m{6.8cm}|>{\columncolor{vTableSide}\bfseries\color{vHeading}\centering\arraybackslash}m{2.6cm}|}
   \hhline{|-|-|}
   \rowcolor{vTableHead}\multicolumn{1}{|c|}{\bfseries\color{white}Project Team} & \multicolumn{1}{c|}{\bfseries\color{white}Student ID} \\
@@ -70,15 +69,48 @@
   Ibrahim Nour Elhadad    & 10117 \\ \hhline{|-|-|}
 \end{tabular}}\par
 
+\vspace{7mm}
+
+% Supervisors block
+{\footnotesize\bfseries\color{vRule}\MakeUppercase{Supervised By}\par}
+\vspace{2mm}
+{\normalsize\bfseries\color{vHeading}
+  Prof.\ Dr.\ Soheir Rezeka \;\textcolor{vRule}{|}\;
+  Prof.\ Dr.\ Elaraby Morsi \;\textcolor{vRule}{|}\;
+  Prof.\ Dr.\ Ahmed Saleh\par}
+
 \vfill
 
 {\color{vRule}\rule{5cm}{0.8pt}}\par
 \vspace{2.5mm}
-{\normalsize\bfseries\color{vHeading} 26 December 2026\par}
+{\normalsize\bfseries\color{vHeading} 29 December 2026\par}
 \end{titlepage}
 
 %% ===================== FRONT MATTER =====================
 \pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+This report presents the mechanical design, kinematic modeling, workspace
+analysis, simulation, and hardware actuation of a serial robotic arm built to
+autonomously write the word \textbf{``MAIN''} and support real-time human
+teleoperation. Designed in SolidWorks with five revolute joints and operated
+in a 3-DOF positioning configuration with joints~4 and~5 locked during writing
+trials, the manipulator is characterized via Denavit--Hartenberg parameters and
+verified across its reachable workspace using Peter Corke's Robotics Toolbox
+for MATLAB. Two autonomous writing pipelines are implemented and transferred to
+an Arduino-driven servo prototype: an offline MATLAB/Simulink and Simscape
+Multibody workflow using quintic-polynomial trajectories and inverse kinematics
+streamed at \SI{50}{\hertz}, and a ROS~2 / MoveIt~2 pipeline combining
+simulated \texttt{ros2\_control} execution, damped-least-squares numerical IK,
+and a calibrated serial bridge. In addition, two real-time teleoperation modes
+are developed over ROS~2: contactless OpenCV finger-to-thumb pinch gesture
+control for individual servo actuation and an MPU6050 inertial-glove interface
+with complementary filtering, a Tkinter operator panel, and RViz2
+visualization. Experimental trials confirm reliable simulation-to-hardware
+transfer while highlighting open-loop servo backlash, paper-height calibration,
+and IMU drift as key priorities for future closed-loop upgrades.
+\clearpage
 \tableofcontents
 \clearpage
 \listoffigures
@@ -91,6 +123,8 @@
 \include{chapters/02_kinematics}
 \include{chapters/03_workspace_rvc}
 \include{chapters/04_simulink_actuation}
+\include{chapters/05_ros_moveit}
+\include{chapters/06_opencv}
 \include{chapters/05_glove}
 \include{chapters/06_conclusion}
 
